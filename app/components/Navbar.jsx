@@ -259,7 +259,7 @@ export default function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 w-full z-50 flex justify-center backdrop-blur-md bg-white/90 border-b border-black/10 shadow-sm"
+      className="fixed top-0 left-0 w-full z-[100] flex justify-center bg-white border-b border-black/10 shadow-sm"
       aria-label="Main navigation"
     >
       {/* CONTAINER */}
@@ -491,9 +491,11 @@ export default function Navbar() {
         <motion.div whileHover={{ scale: 1.05 }} className="shrink-0">
           <Link
             href="/quote"
-            className="hidden lg:flex h-[40px] px-[16px] items-center justify-center rounded-[8px] bg-black text-white text-[13px] font-semibold shadow-md hover:shadow-lg transition-all whitespace-nowrap"
+            className="hidden lg:inline-flex min-w-[238px] h-[48px] px-5 items-center justify-center rounded-lg bg-black text-white text-sm font-semibold leading-none whitespace-nowrap shadow-md hover:bg-neutral-800 transition-colors"
           >
-            Get a Free Discovery Call
+            <span className="block text-white opacity-100">
+              Get a Free Discovery Call
+            </span>
           </Link>
         </motion.div>
 

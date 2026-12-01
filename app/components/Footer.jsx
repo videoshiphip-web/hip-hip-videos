@@ -295,29 +295,30 @@ export default function Footer() {
         </div>
 
         {/* SOCIAL MEDIA */}
+        {/* SOCIAL MEDIA */}
         <div
-          className="flex flex-wrap items-center gap-4 sm:gap-5"
+          className="flex flex-wrap items-center gap-6 sm:gap-8"
           aria-label="HipHipVideos social media"
         >
           {socialLinks.map((icon, index) => (
             <motion.div
               key={index}
-              whileHover={{ y: -4, scale: 1.05 }}
-              transition={{ duration: 0.2 }}
+              whileHover={{ y: -3, scale: 1.08 }}
+              transition={{ duration: 0.25 }}
             >
               <a
                 href={icon.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`HipHipVideos on ${icon.alt}`}
-                className="group flex h-[64px] w-[64px] items-center justify-center rounded-[16px] border border-white/20 transition-all duration-300 hover:border-white/60 hover:bg-white sm:h-[72px] sm:w-[72px] sm:rounded-[20px]"
+                className="group flex items-center justify-center"
               >
                 <Image
                   src={icon.src}
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 object-contain transition duration-300 group-hover:brightness-0"
+                  alt={icon.alt}
+                  width={32}
+                  height={32}
+                  className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8"
                 />
               </a>
             </motion.div>

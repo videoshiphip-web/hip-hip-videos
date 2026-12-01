@@ -9,8 +9,7 @@ const services = [
     description:
       "Creative advertising videos designed to showcase brands, communicate marketing messages and capture audience attention through powerful visual storytelling.",
     href: "/services/commercial-video-creation",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
+    image: "commercial-video-creation.jpg",
   },
   {
     title: "Business Video Creation",
@@ -25,8 +24,7 @@ const services = [
     description:
       "Creative product videos combining cinematic visuals, motion graphics and storytelling to highlight features, benefits and value.",
     href: "/services/product-video-creation",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85",
+    image: "/product-video-creation.jpg",
   },
   {
     title: "Explainer Video Creation",

@@ -67,7 +67,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative w-full bg-white px-3 pt-5 sm:px-5 sm:pt-6 md:px-6"
+      className="relative w-full bg-white px-3 pt-1 sm:px-5 sm:pt-1 md:px-6"
     >
       {/* HERO CONTAINER */}
       <div className="relative isolate flex h-[85svh] min-h-[620px] max-h-[900px] w-full items-end overflow-hidden rounded-[20px] bg-black sm:rounded-[28px] md:rounded-[32px]">
@@ -108,25 +108,30 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex max-w-[1200px] flex-col items-start gap-5 sm:gap-6"
           >
-            {/* MAIN HEADLINE */}
+            {/* MAIN SEO HEADLINE - ONLY ONE H1 */}
             <h1
               id="hero-heading"
-              className="max-w-[1150px] text-[40px] font-semibold leading-[1.02] tracking-[-0.045em] text-white sm:text-[42px] md:text-[52px] lg:text-[62px] xl:text-[82px]"
+              className="max-w-[1150px] text-[40px] font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-[46px] md:text-[58px] lg:text-[68px] xl:text-[82px]"
             >
-              Product & Business Video Creation{" "}
-              <span className="text-white">Powered by Creativity</span>
+              Product &amp; Business Video Production
             </h1>
 
-            {/* ANIMATED HEADLINE */}
-            <h2 className="max-w-[1100px] text-[23px] font-medium leading-tight tracking-tight text-white sm:text-[32px] md:text-[42px] lg:text-[52px]">
+            {/* ANIMATED SUPPORTING TEXT - NOT ANOTHER HEADING */}
+            <p
+              className="max-w-[1100px] min-h-[1.5em] text-[21px] font-medium leading-tight tracking-tight text-white sm:text-[27px] md:text-[34px] lg:text-[40px]"
+              aria-live="off"
+            >
               Creating Stunning{" "}
               <span className="text-white">
                 {displayText}
-                <span className="ml-1 inline-block animate-pulse font-light">
+                <span
+                  className="ml-1 inline-block animate-pulse font-light"
+                  aria-hidden="true"
+                >
                   |
                 </span>
               </span>
-            </h2>
+            </p>
 
             {/* DESCRIPTION */}
             <p className="max-w-[760px] text-[14px] leading-7 text-white/85 sm:text-[17px] sm:leading-8 md:text-[19px]">
@@ -134,7 +139,6 @@ export default function Hero() {
               ideas, and products to life through powerful visual storytelling.
             </p>
 
-            {/* CTA BUTTONS */}
             {/* CTA BUTTONS */}
             <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
               {/* PRIMARY CTA */}
@@ -148,58 +152,28 @@ export default function Hero() {
                   WebkitTextFillColor: "#000",
                 }}
               >
-                <span
-                  style={{
-                    color: "#000",
-                    WebkitTextFillColor: "#000",
-                    opacity: 1,
-                    visibility: "visible",
-                  }}
-                >
-                  Start Your Video Project
-                </span>
-
-                <span
-                  className="text-lg"
-                  style={{
-                    color: "#000",
-                    WebkitTextFillColor: "#000",
-                    opacity: 1,
-                    visibility: "visible",
-                  }}
-                >
+                <span>Start Your Video Project</span>
+                <span className="text-lg" aria-hidden="true">
                   →
                 </span>
               </motion.a>
 
               {/* SECONDARY CTA */}
+              {/* SECONDARY CTA */}
+              {/* SECONDARY CTA */}
               <motion.a
                 href="/work"
                 whileHover={{ x: 5 }}
-                className="group inline-flex items-center gap-2 text-[14px] font-semibold transition-all duration-300 sm:text-[16px]"
+                whileTap={{ scale: 0.97 }}
+                className="relative z-20 inline-flex items-center gap-2 !text-white !opacity-100 !visible text-[14px] font-semibold sm:text-[16px]"
                 style={{
-                  color: "#fff",
-                  WebkitTextFillColor: "#fff",
+                  color: "#ffffff",
+                  WebkitTextFillColor: "#ffffff",
                 }}
               >
-                <span
-                  style={{
-                    color: "#fff",
-                    WebkitTextFillColor: "#fff",
-                    opacity: 1,
-                    visibility: "visible",
-                  }}
-                >
-                  Explore Our Video Creations
-                </span>
+                <span className="!text-white">Explore Our Video Creations</span>
 
-                <span
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                  style={{
-                    color: "#fff",
-                    WebkitTextFillColor: "#fff",
-                  }}
-                >
+                <span className="!text-white transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </motion.a>
@@ -207,7 +181,7 @@ export default function Hero() {
 
             {/* CONTACT INFORMATION */}
             <div className="mt-3 flex flex-col gap-2 text-[12px] text-white/70 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:text-[14px]">
-              <span>Video Creation for Brands & Businesses</span>
+              <span>Video Creation for Brands &amp; Businesses</span>
 
               <span className="hidden sm:inline text-white/35">•</span>
 

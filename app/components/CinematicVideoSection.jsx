@@ -68,17 +68,16 @@ export default function CinematicVideoSection() {
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <motion.a
               href="/quote"
-              whileHover={{
-                scale: 1.05,
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-bold !text-white transition hover:bg-neutral-800 hover:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+              style={{
+                color: "#ffffff",
+                WebkitTextFillColor: "#ffffff",
               }}
-              whileTap={{
-                scale: 0.95,
-              }}
-              className="rounded-full bg-[#CCFF00] px-6 py-3 text-sm font-bold text-black transition hover:shadow-[0_0_30px_rgba(204,255,0,0.4)]"
             >
-              Start Your Project
+              <span className="!text-white">Start Your Project</span>
             </motion.a>
-
             {/* EXPLORE OUR WORK */}
             {/* 
             <motion.a

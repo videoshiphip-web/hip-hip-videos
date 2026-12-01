@@ -7,12 +7,13 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  background-color: #fff;
 }
 
 html,
 body {
-  background-color: #000;
-  color: #fff;
+  background-color: #fff;
+  color: #000;
   margin: 0;
   padding: 0;
   width: 100%;

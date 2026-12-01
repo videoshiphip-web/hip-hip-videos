@@ -106,27 +106,33 @@ export default function IndustriesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-10 max-w-4xl"
+          className="mb-10 w-full max-w-none"
         >
+          {/* SECTION LABEL */}
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#CCFF00] sm:text-sm">
             Our Portfolio
           </p>
 
+          {/* MAIN HEADING */}
           <h2
             id="portfolio-heading"
-            className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
+            className="w-full max-w-none text-[clamp(30px,4.2vw,60px)] font-semibold leading-[1.1] tracking-[-0.04em] text-white xl:whitespace-nowrap"
           >
-            Product & Business Video Creation
+            Product &amp; Business Video Creation
           </h2>
 
+          {/* ACCENT LINE */}
           <div className="mt-5 h-[3px] w-16 rounded-full bg-[#CCFF00]" />
 
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
-            Explore our creative work across product advertisements, brand
-            films, business videos, animation and digital storytelling. We
-            create impactful visuals that help brands capture attention and
-            communicate their value.
-          </p>
+          {/* DESCRIPTION */}
+       <p className="mt-6 w-full max-w-none text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+  Explore our creative work across product advertisements, brand films,
+  business videos, animation and digital storytelling.
+  <span className="block">
+    We create impactful visuals that help brands capture attention and
+    communicate their value.
+  </span>
+</p>
         </motion.div>
 
         {/* CATEGORY FILTER */}
