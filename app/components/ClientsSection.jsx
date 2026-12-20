@@ -59,39 +59,39 @@ export default function ClientsSection() {
         {/* ANIMATED TRACK */}
         <div className="clients-marquee flex w-max items-center">
           {/* ORIGINAL LOGOS */}
-          <div className="flex shrink-0 items-center gap-5 px-4 sm:gap-7 sm:px-6 md:gap-9 md:px-8">
+          <div className="flex shrink-0 items-center gap-8 px-5 sm:gap-10 sm:px-8 md:gap-14 md:px-10">
             {clients.map((logo, index) => (
               <div
                 key={`logo-${index}`}
-                className="flex h-20 w-32 shrink-0 items-center justify-center sm:h-24 sm:w-40 md:h-28 md:w-48"
+                className="flex h-28 w-40 shrink-0 items-center justify-center sm:h-32 sm:w-48 md:h-36 md:w-56"
               >
                 <img
                   src={logo}
                   alt={`Partner company ${index + 1}`}
                   loading="lazy"
                   decoding="async"
-                  className="max-h-16 max-w-[120px] object-contain sm:max-h-20 sm:max-w-[150px] md:max-h-24 md:max-w-[180px]"
+                  className="h-auto max-h-24 w-auto max-w-[150px] object-contain sm:max-h-28 sm:max-w-[180px] md:max-h-32 md:max-w-[210px]"
                 />
               </div>
             ))}
           </div>
 
-          {/* DUPLICATE LOGOS */}
+          {/* DUPLICATE LOGOS - SAME SIZE */}
           <div
             aria-hidden="true"
-            className="flex shrink-0 items-center gap-5 px-4 sm:gap-7 sm:px-6 md:gap-9 md:px-8"
+            className="flex shrink-0 items-center gap-8 px-5 sm:gap-10 sm:px-8 md:gap-14 md:px-10"
           >
             {clients.map((logo, index) => (
               <div
                 key={`duplicate-${index}`}
-                className="flex h-14 w-24 shrink-0 items-center justify-center sm:h-16 sm:w-28 md:h-20 md:w-32"
+                className="flex h-28 w-40 shrink-0 items-center justify-center sm:h-32 sm:w-48 md:h-36 md:w-56"
               >
                 <img
                   src={logo}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="max-h-10 max-w-[85px] object-contain sm:max-h-12 sm:max-w-[105px] md:max-h-14 md:max-w-[120px]"
+                  className="h-auto max-h-24 w-auto max-w-[150px] object-contain sm:max-h-28 sm:max-w-[180px] md:max-h-32 md:max-w-[210px]"
                 />
               </div>
             ))}
@@ -102,7 +102,7 @@ export default function ClientsSection() {
       {/* ANIMATION */}
       <style jsx>{`
         .clients-marquee {
-          animation: clients-scroll 45s linear infinite;
+          animation: clients-scroll 55s linear infinite;
           will-change: transform;
         }
 
@@ -114,6 +114,7 @@ export default function ClientsSection() {
           from {
             transform: translateX(0);
           }
+
           to {
             transform: translateX(-50%);
           }
@@ -121,7 +122,7 @@ export default function ClientsSection() {
 
         @media (max-width: 640px) {
           .clients-marquee {
-            animation-duration: 35s;
+            animation-duration: 45s;
           }
         }
 

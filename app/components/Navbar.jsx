@@ -5,15 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navigation = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Portfolio", href: "/portfolio" },
-  { name: "Case Studies", href: "/case-studies" },
-  { name: "Process", href: "/process" },
-  { name: "Blog", href: "/blog" },
-];
-
 const services = [
   {
     name: "Commercial Video Production",
@@ -254,65 +245,45 @@ export default function Navbar() {
     setOpenCountry(null);
   };
 
+  const navLink =
+    "whitespace-nowrap text-black transition-colors duration-300 hover:text-neutral-500";
+
+  const dropdown =
+    "absolute top-8 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-black/10 bg-white/95 p-3 shadow-2xl backdrop-blur-xl";
+
   return (
     <motion.nav
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="fixed top-0 left-0 w-full z-[100] flex justify-center bg-white border-b border-black/10 shadow-sm"
+      className="fixed left-0 top-0 z-[100] flex w-full justify-center border-b border-black/10 bg-white shadow-sm"
       aria-label="Main navigation"
     >
-      {/* CONTAINER */}
-      <div className="flex w-full max-w-[1440px] h-[72px] md:h-[80px] items-center justify-between px-6 lg:px-12">
+      <div className="flex h-[72px] w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[80px] lg:px-8">
         {/* LOGO */}
-
         <Link
           href="/"
           className="flex shrink-0 items-center"
-          aria-label="HipHipVideos - Video Production Company"
+          aria-label="HipHipVideos Home"
         >
           <Image
             src="/hip hip new logo.png"
-            alt="HipHipVideos - Video Production Company"
+            alt="HipHipVideos"
             width={300}
             height={100}
             priority
             quality={100}
             sizes="(max-width: 768px) 120px, 150px"
-            className="h-auto w-[120px] object-contain md:w-[150px]"
+            className="h-auto w-[110px] object-contain sm:w-[120px] lg:w-[140px]"
           />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <ul className="hidden md:flex items-center gap-5 lg:gap-7 text-black text-[14px] lg:text-[16px] font-medium">
-          <li className="relative group">
-            <Link
-              href="/"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
+        <ul className="hidden items-center gap-4 text-[13px] font-medium lg:flex xl:gap-5 xl:text-[14px]">
+          <li>
+            <Link href="/" className={navLink}>
               Home
             </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
-          </li>
-
-          <li className="relative group">
-            <Link
-              href="/about"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
-              About
-            </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
-          </li>
-
-          <li className="relative group">
-            <Link
-              href="/portfolio"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
-              Portfolio
-            </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
           </li>
 
           {/* SERVICES */}
@@ -321,12 +292,8 @@ export default function Navbar() {
             onMouseEnter={() => setDesktopMenu("services")}
             onMouseLeave={() => setDesktopMenu(null)}
           >
-            <Link
-              href="/services"
-              className="relative group transition duration-300 hover:text-black whitespace-nowrap"
-            >
+            <Link href="/services" className={navLink}>
               Services
-              <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
             </Link>
 
             <AnimatePresence>
@@ -336,19 +303,20 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-8 left-1/2 -translate-x-1/2 w-[320px] bg-white/95 backdrop-blur-xl border border-black/10 rounded-xl p-3 shadow-2xl"
+                  className={`${dropdown} w-[320px]`}
                 >
                   <Link
                     href="/services"
-                    className="block px-4 py-3 rounded-lg text-sm font-semibold text-black hover:bg-black/5 transition"
+                    className="block rounded-lg px-4 py-3 text-sm font-semibold text-black hover:bg-black/5"
                   >
                     All Services
                   </Link>
+
                   {services.map((service) => (
                     <Link
                       key={service.href}
                       href={service.href}
-                      className="block px-4 py-2.5 rounded-lg text-sm text-black hover:text-black hover:bg-black/5 transition"
+                      className="block rounded-lg px-4 py-2.5 text-sm text-black transition hover:bg-black/5"
                     >
                       {service.name}
                     </Link>
@@ -358,18 +326,26 @@ export default function Navbar() {
             </AnimatePresence>
           </li>
 
+          <li>
+            <Link href="/portfolio" className={navLink}>
+              Portfolio
+            </Link>
+          </li>
+
+          <li>
+            <Link href="/case-studies" className={navLink}>
+              Case Studies
+            </Link>
+          </li>
+
           {/* INDUSTRIES */}
           <li
             className="relative"
             onMouseEnter={() => setDesktopMenu("industries")}
             onMouseLeave={() => setDesktopMenu(null)}
           >
-            <Link
-              href="/industries"
-              className="relative group transition duration-300 hover:text-black whitespace-nowrap"
-            >
+            <Link href="/industries" className={navLink}>
               Industries
-              <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
             </Link>
 
             <AnimatePresence>
@@ -379,19 +355,20 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-8 left-1/2 -translate-x-1/2 w-[330px] bg-white/95 backdrop-blur-xl border border-black/10 rounded-xl p-3 shadow-2xl"
+                  className={`${dropdown} w-[330px]`}
                 >
                   <Link
                     href="/industries"
-                    className="block px-4 py-3 rounded-lg text-sm font-semibold text-black hover:bg-black/5 transition"
+                    className="block rounded-lg px-4 py-3 text-sm font-semibold text-black hover:bg-black/5"
                   >
                     All Industries
                   </Link>
+
                   {industries.map((industry) => (
                     <Link
                       key={industry.href}
                       href={industry.href}
-                      className="block px-4 py-2.5 rounded-lg text-sm text-black hover:text-black hover:bg-black/5 transition"
+                      className="block rounded-lg px-4 py-2.5 text-sm text-black transition hover:bg-black/5"
                     >
                       {industry.name}
                     </Link>
@@ -407,12 +384,8 @@ export default function Navbar() {
             onMouseEnter={() => setDesktopMenu("locations")}
             onMouseLeave={() => setDesktopMenu(null)}
           >
-            <Link
-              href="/locations"
-              className="relative group transition duration-300 hover:text-black whitespace-nowrap"
-            >
+            <Link href="/locations" className={navLink}>
               Locations
-              <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
             </Link>
 
             <AnimatePresence>
@@ -422,28 +395,30 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-8 left-1/2 -translate-x-1/2 w-[340px] max-h-[75vh] overflow-y-auto bg-white/95 backdrop-blur-xl border border-black/10 rounded-xl p-3 shadow-2xl"
+                  className={`${dropdown} max-h-[75vh] w-[340px] overflow-y-auto`}
                 >
                   <Link
                     href="/locations"
-                    className="block px-4 py-3 rounded-lg text-sm font-semibold text-black hover:bg-black/5"
+                    className="block rounded-lg px-4 py-3 text-sm font-semibold text-black hover:bg-black/5"
                   >
                     All Global Locations →
                   </Link>
+
                   {locations.map((country) => (
                     <div key={country.href} className="mb-2">
                       <Link
                         href={country.href}
-                        className="block px-4 py-2 text-sm font-bold text-black hover:bg-black/5 rounded-lg"
+                        className="block rounded-lg px-4 py-2 text-sm font-bold text-black hover:bg-black/5"
                       >
                         {country.name}
                       </Link>
+
                       <div className="grid grid-cols-2 gap-1 px-3">
                         {country.cities.map((city) => (
                           <Link
                             key={city.href}
                             href={city.href}
-                            className="px-2 py-2 text-xs text-gray-600 hover:text-black hover:bg-black/5 rounded-md transition"
+                            className="rounded-md px-2 py-2 text-xs text-gray-600 transition hover:bg-black/5 hover:text-black"
                           >
                             {city.name}
                           </Link>
@@ -456,53 +431,40 @@ export default function Navbar() {
             </AnimatePresence>
           </li>
 
-          <li className="relative group">
-            <Link
-              href="/case-studies"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
-              Case Studies
+          <li>
+            <Link href="/about" className={navLink}>
+              About
             </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
           </li>
 
-          <li className="relative group">
-            <Link
-              href="/process"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
-              Process
-            </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
-          </li>
-
-          <li className="relative group">
-            <Link
-              href="/blog"
-              className="transition duration-300 group-hover:text-black whitespace-nowrap"
-            >
+          <li>
+            <Link href="/blog" className={navLink}>
               Blog
             </Link>
-            <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#111111] transition-all duration-300 group-hover:w-full" />
           </li>
         </ul>
 
-        {/* DESKTOP CTA */}
-        <motion.div whileHover={{ scale: 1.05 }} className="shrink-0">
+        {/* DESKTOP CTA BUTTONS */}
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
             href="/quote"
-            className="hidden lg:inline-flex min-w-[238px] h-[48px] px-5 items-center justify-center rounded-lg bg-black text-white text-sm font-semibold leading-none whitespace-nowrap shadow-md hover:bg-neutral-800 transition-colors"
+            className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-xl border border-black bg-white px-5 text-sm font-semibold !text-black transition-all duration-300 hover:bg-black hover:!text-white"
           >
-            <span className="block text-white opacity-100">
-              Get a Free Discovery Call
-            </span>
+            <span className="!text-inherit">Book a Meeting</span>
           </Link>
-        </motion.div>
+
+          <Link
+            href="/quote"
+            className="inline-flex h-[52px] min-w-[140px] items-center justify-center whitespace-nowrap rounded-xl bg-black px-6 text-sm font-semibold !text-white opacity-100 transition-all duration-300 hover:bg-neutral-800 hover:!text-white"
+          >
+            <span className="!text-white opacity-100">Get a Quote</span>
+          </Link>
+        </div>
 
         {/* MOBILE MENU BUTTON */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden text-black text-3xl"
+          className="text-3xl text-black lg:hidden"
           type="button"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
@@ -519,70 +481,49 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-[72px] left-0 w-full bg-white/95 backdrop-blur-md border-t border-black/10 md:hidden max-h-[calc(100vh-72px)] overflow-y-auto"
+            className="absolute left-0 top-[72px] max-h-[calc(100vh-72px)] w-full overflow-y-auto border-t border-black/10 bg-white/95 backdrop-blur-md lg:hidden"
           >
-            <ul className="flex flex-col items-center gap-6 p-8 text-black text-lg">
+            <ul className="flex flex-col items-center gap-5 p-6 text-base text-black">
               <li>
-                <Link
-                  href="/"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
+                <Link href="/" onClick={closeMobileMenu}>
                   Home
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/about"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portfolio"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
-                  Portfolio
-                </Link>
-              </li>
 
-              {/* SERVICES MOBILE DROPDOWN */}
+              {/* MOBILE SERVICES */}
               <li className="w-full max-w-[320px]">
                 <button
                   type="button"
                   onClick={() => setMobileServices(!mobileServices)}
-                  className="w-full flex items-center justify-center py-1 hover:text-black transition"
+                  className="w-full py-1 text-center text-black"
                   aria-expanded={mobileServices}
                 >
-                  Services
+                  Services {mobileServices ? "−" : "+"}
                 </button>
+
                 <AnimatePresence>
                   {mobileServices && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
                       <div className="mt-3 flex flex-col gap-1 border-t border-black/10 pt-3">
                         <Link
                           href="/services"
                           onClick={closeMobileMenu}
-                          className="text-center text-sm font-semibold text-black py-2"
+                          className="py-2 text-center text-sm font-semibold"
                         >
                           All Services
                         </Link>
+
                         {services.map((service) => (
                           <Link
                             key={service.href}
                             href={service.href}
                             onClick={closeMobileMenu}
-                            className="text-center text-sm text-gray-600 hover:text-black py-2 transition"
+                            className="py-2 text-center text-sm text-gray-600 hover:text-black"
                           >
                             {service.name}
                           </Link>
@@ -593,39 +534,52 @@ export default function Navbar() {
                 </AnimatePresence>
               </li>
 
-              {/* INDUSTRIES MOBILE DROPDOWN */}
+              <li>
+                <Link href="/portfolio" onClick={closeMobileMenu}>
+                  Portfolio
+                </Link>
+              </li>
+
+              <li>
+                <Link href="/case-studies" onClick={closeMobileMenu}>
+                  Case Studies
+                </Link>
+              </li>
+
+              {/* MOBILE INDUSTRIES */}
               <li className="w-full max-w-[320px]">
                 <button
                   type="button"
                   onClick={() => setMobileIndustries(!mobileIndustries)}
-                  className="w-full flex items-center justify-center py-1 hover:text-black transition"
+                  className="w-full py-1 text-center text-black"
                   aria-expanded={mobileIndustries}
                 >
-                  Industries
+                  Industries {mobileIndustries ? "−" : "+"}
                 </button>
+
                 <AnimatePresence>
                   {mobileIndustries && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
                       <div className="mt-3 flex flex-col gap-1 border-t border-black/10 pt-3">
                         <Link
                           href="/industries"
                           onClick={closeMobileMenu}
-                          className="text-center text-sm font-semibold text-black py-2"
+                          className="py-2 text-center text-sm font-semibold"
                         >
                           All Industries
                         </Link>
+
                         {industries.map((industry) => (
                           <Link
                             key={industry.href}
                             href={industry.href}
                             onClick={closeMobileMenu}
-                            className="text-center text-sm text-gray-600 hover:text-black py-2 transition"
+                            className="py-2 text-center text-sm text-gray-600 hover:text-black"
                           >
                             {industry.name}
                           </Link>
@@ -636,37 +590,38 @@ export default function Navbar() {
                 </AnimatePresence>
               </li>
 
-              {/* ✅ LOCATIONS MOBILE DROPDOWN — NEWLY ADDED */}
+              {/* MOBILE LOCATIONS */}
               <li className="w-full max-w-[320px]">
                 <button
                   type="button"
                   onClick={() => setMobileLocations(!mobileLocations)}
-                  className="w-full flex items-center justify-center py-1 hover:text-black transition"
+                  className="w-full py-1 text-center text-black"
                   aria-expanded={mobileLocations}
                 >
-                  Locations
+                  Locations {mobileLocations ? "−" : "+"}
                 </button>
+
                 <AnimatePresence>
                   {mobileLocations && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
                       <div className="mt-3 flex flex-col gap-1 border-t border-black/10 pt-3">
                         <Link
                           href="/locations"
                           onClick={closeMobileMenu}
-                          className="text-center text-sm font-semibold text-black py-2"
+                          className="py-2 text-center text-sm font-semibold"
                         >
                           All Global Locations →
                         </Link>
+
                         {locations.map((country) => (
                           <div
                             key={country.href}
-                            className="border-b border-black/5 last:border-none pb-1"
+                            className="border-b border-black/5 pb-1"
                           >
                             <button
                               type="button"
@@ -677,37 +632,38 @@ export default function Navbar() {
                                     : country.name,
                                 )
                               }
-                              className="w-full flex items-center justify-between px-3 py-2 text-sm text-black hover:text-black transition"
+                              className="flex w-full items-center justify-between px-3 py-2 text-sm text-black"
                               aria-expanded={openCountry === country.name}
                             >
                               <span>{country.name}</span>
-                              <span className="text-black text-xs">
+                              <span>
                                 {openCountry === country.name ? "−" : "+"}
                               </span>
                             </button>
+
                             <AnimatePresence>
                               {openCountry === country.name && (
                                 <motion.div
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: "auto", opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.2 }}
                                   className="overflow-hidden"
                                 >
                                   <div className="grid grid-cols-2 gap-1 px-2 pb-2">
                                     <Link
                                       href={country.href}
                                       onClick={closeMobileMenu}
-                                      className="col-span-2 text-center text-xs font-semibold text-black py-1.5 rounded-md hover:bg-black/5"
+                                      className="col-span-2 rounded-md py-2 text-center text-xs font-semibold hover:bg-black/5"
                                     >
                                       All {country.name} Locations
                                     </Link>
+
                                     {country.cities.map((city) => (
                                       <Link
                                         key={city.href}
                                         href={city.href}
                                         onClick={closeMobileMenu}
-                                        className="text-center text-xs text-gray-600 py-1.5 rounded-md hover:text-black hover:bg-black/5 transition"
+                                        className="rounded-md py-2 text-center text-xs text-gray-600 hover:bg-black/5 hover:text-black"
                                       >
                                         {city.name}
                                       </Link>
@@ -725,41 +681,36 @@ export default function Navbar() {
               </li>
 
               <li>
-                <Link
-                  href="/case-studies"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
-                  Case Studies
+                <Link href="/about" onClick={closeMobileMenu}>
+                  About
                 </Link>
               </li>
+
               <li>
-                <Link
-                  href="/process"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
-                  Process
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  onClick={closeMobileMenu}
-                  className="hover:text-black transition"
-                >
+                <Link href="/blog" onClick={closeMobileMenu}>
                   Blog
                 </Link>
               </li>
 
-              <li className="w-full max-w-[260px] pt-2">
-                <Link
-                  href="/quote"
-                  onClick={closeMobileMenu}
-                  className="w-full block text-center bg-black text-white py-3 rounded-[8px] font-semibold shadow-md hover:shadow-lg transition-all"
-                >
-                  Get a Free Discovery Call
-                </Link>
+              {/* MOBILE CTA BUTTONS */}
+              <li className="w-full max-w-[280px] pt-3">
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href="/quote"
+                    onClick={closeMobileMenu}
+                    className="block rounded-lg border border-black bg-white py-3 text-center font-semibold !text-black transition-all hover:bg-black hover:!text-white"
+                  >
+                    Book a Meeting
+                  </Link>
+
+                  <Link
+                    href="/quote"
+                    onClick={closeMobileMenu}
+                    className="block rounded-lg bg-black py-3 text-center font-semibold !text-white transition-all hover:bg-neutral-700 hover:!text-white"
+                  >
+                    Get a Quote
+                  </Link>
+                </div>
               </li>
             </ul>
           </motion.div>

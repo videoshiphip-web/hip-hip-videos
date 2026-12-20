@@ -16,29 +16,34 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "HipHipVideos | Video Production Company in Hyderabad",
+    default: "HipHipVideos | Product & Business Video Production",
     template: "%s | HipHipVideos",
   },
 
   description:
-    "HipHipVideos is a premium video production company in Hyderabad creating commercial, corporate, product, SaaS, pitch, fashion, D2C, real estate, gadget and industrial videos for brands.",
+    "HipHipVideos creates high-quality product and business videos for brands, startups and companies. Explore commercial videos, corporate films, product videos, SaaS videos, AI video ads, animations and brand storytelling.",
 
   keywords: [
-    "video production company",
-    "video production company Hyderabad",
+    "product video production",
+    "business video production",
+    "product video company",
+    "business video production company",
     "commercial video production",
     "corporate video production",
-    "product video production",
+    "product advertisement videos",
     "SaaS video production",
-    "pitch video production",
-    "franchise video production",
-    "fashion video production",
+    "AI video ads",
+    "2D animation videos",
+    "3D product animation",
+    "explainer videos",
+    "brand videos",
     "D2C video production",
     "real estate video production",
-    "electronics video production",
-    "gadget video production",
     "industrial video production",
-    "manufacturing video production",
+    "manufacturing videos",
+    "video production Hyderabad",
+    "product video production Hyderabad",
+    "business video production Hyderabad",
   ],
 
   authors: [
@@ -74,17 +79,17 @@ export const metadata = {
     url: siteUrl,
     siteName: "HipHipVideos",
 
-    title: "HipHipVideos | Video Production Company in Hyderabad",
+    title: "HipHipVideos | Product & Business Video Production",
 
     description:
-      "Premium commercial, corporate, product, SaaS, pitch, fashion, D2C, real estate, gadget and industrial video production.",
+      "Professional product and business video production for brands, startups and companies. From AI video ads and product animations to corporate and commercial videos.",
 
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "HipHipVideos - Video Production Company",
+        alt: "HipHipVideos - Product & Business Video Production",
       },
     ],
   },
@@ -92,17 +97,16 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "HipHipVideos | Video Production Company in Hyderabad",
+    title: "HipHipVideos | Product & Business Video Production",
 
     description:
-      "Premium video production for brands, businesses and ambitious ideas.",
+      "Professional product and business videos for brands, startups and companies.",
 
     images: ["/og-image.jpg"],
   },
 
   verification: {
-    // Your current Google Search Console verification
-    // is using the HTML file method:
+    // Google Search Console HTML file verification:
     // public/googlec2c465a4409126ab.html
   },
 };
@@ -123,7 +127,7 @@ export default function RootLayout({ children }) {
     image: `${siteUrl}/og-image.jpg`,
 
     description:
-      "HipHipVideos is a video production company creating commercial, corporate, product, SaaS, pitch, fashion, D2C, real estate, electronics and industrial videos.",
+      "HipHipVideos specializes in product and business video production, creating commercial videos, corporate films, product advertisements, SaaS videos, AI video ads, animations and brand storytelling.",
 
     telephone: "+916301022795",
 
@@ -155,9 +159,14 @@ export default function RootLayout({ children }) {
     ],
 
     serviceType: [
+      "Product Video Production",
+      "Business Video Production",
       "Commercial Video Production",
       "Corporate Video Production",
-      "Product Video Production",
+      "AI Video Ads",
+      "2D Animation Videos",
+      "3D Product Animation",
+      "Explainer Videos",
       "SaaS Video Production",
       "Pitch Video Production",
       "Franchise Video Production",
@@ -172,9 +181,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${inter.className} bg-black text-white`}>
-        {/* ============================= */}
         {/* GOOGLE ANALYTICS 4 */}
-        {/* ============================= */}
 
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-6TK4Y60WKR"
@@ -195,9 +202,7 @@ export default function RootLayout({ children }) {
           `}
         </Script>
 
-        {/* ============================= */}
         {/* BUSINESS SCHEMA */}
-        {/* ============================= */}
 
         <script
           type="application/ld+json"
@@ -206,9 +211,7 @@ export default function RootLayout({ children }) {
           }}
         />
 
-        {/* ============================= */}
         {/* WEBSITE */}
-        {/* ============================= */}
 
         <FloatingContactButtons />
 

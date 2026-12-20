@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   const words = [
-    "Product Advertisements",
-    "Product Demo Videos",
-    "AI-Powered Visuals",
-    "Motion Graphics",
-    "SaaS Explainer Videos",
-    "Business Videos",
+    "Explainer Videos",
     "3D Product Animations",
+    "AI Video Ads",
+    "Motion Graphics",
+    "SaaS Videos",
+    "Product Advertisements",
+    "CGI Product Visuals",
     "Brand Storytelling",
   ];
 
@@ -113,10 +113,10 @@ export default function Hero() {
               id="hero-heading"
               className="max-w-[1150px] text-[40px] font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-[46px] md:text-[58px] lg:text-[68px] xl:text-[82px]"
             >
-              Product &amp; Business Video Production
+              Animated, 3D &amp; AI Videos for Brands and SaaS
             </h1>
 
-            {/* ANIMATED SUPPORTING TEXT - NOT ANOTHER HEADING */}
+            {/* ANIMATED SUPPORTING TEXT */}
             <p
               className="max-w-[1100px] min-h-[1.5em] text-[21px] font-medium leading-tight tracking-tight text-white sm:text-[27px] md:text-[34px] lg:text-[40px]"
               aria-live="off"
@@ -133,10 +133,17 @@ export default function Hero() {
               </span>
             </p>
 
+            {/* CLIENT APPROVED SUBHEADING */}
+            <p className="max-w-[900px] text-[16px] leading-7 text-white/90 sm:text-[18px] sm:leading-8 md:text-[20px]">
+              Explainer videos, CGI product animations and AI video ads, for
+              clients in India, the US, UK and the Gulf.
+            </p>
+
             {/* DESCRIPTION */}
-            <p className="max-w-[760px] text-[14px] leading-7 text-white/85 sm:text-[17px] sm:leading-8 md:text-[19px]">
-              Creating impactful product and business videos that bring brands,
-              ideas, and products to life through powerful visual storytelling.
+            <p className="max-w-[760px] text-[14px] leading-7 text-white/80 sm:text-[16px] sm:leading-8 md:text-[17px]">
+              We create engaging product videos, SaaS explainers, motion
+              graphics and AI-powered visuals for D2C brands, startups and
+              growing businesses. Fully remote production with fast turnaround.
             </p>
 
             {/* CTA BUTTONS */}
@@ -146,34 +153,32 @@ export default function Hero() {
                 href="/quote"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center justify-center gap-3 rounded-full border border-white bg-white px-7 py-4 text-[14px] font-semibold shadow-xl transition-all duration-300 sm:px-9 sm:py-[18px] sm:text-[16px]"
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-white bg-white px-7 py-4 text-[14px] font-semibold shadow-xl transition-all duration-300 hover:bg-neutral-200 sm:px-9 sm:py-[18px] sm:text-[16px]"
                 style={{
                   color: "#000",
                   WebkitTextFillColor: "#000",
                 }}
               >
-                <span>Start Your Video Project</span>
+                <span>Get a Free Quote</span>
                 <span className="text-lg" aria-hidden="true">
                   →
                 </span>
               </motion.a>
 
               {/* SECONDARY CTA */}
-              {/* SECONDARY CTA */}
-              {/* SECONDARY CTA */}
               <motion.a
                 href="/work"
                 whileHover={{ x: 5 }}
                 whileTap={{ scale: 0.97 }}
-                className="relative z-20 inline-flex items-center gap-2 !text-white !opacity-100 !visible text-[14px] font-semibold sm:text-[16px]"
+                className="relative z-20 inline-flex items-center gap-2 text-[14px] font-semibold text-white sm:text-[16px]"
                 style={{
                   color: "#ffffff",
                   WebkitTextFillColor: "#ffffff",
                 }}
               >
-                <span className="!text-white">Explore Our Video Creations</span>
+                <span>Explore Our Video Creations</span>
 
-                <span className="!text-white transition-transform duration-300 group-hover:translate-x-1">
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </motion.a>
@@ -183,17 +188,17 @@ export default function Hero() {
             <div className="mt-3 flex flex-col gap-2 text-[12px] text-white/70 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:text-[14px]">
               <span>Video Creation for Brands &amp; Businesses</span>
 
-              <span className="hidden sm:inline text-white/35">•</span>
+              <span className="hidden text-white/35 sm:inline">•</span>
 
               <a
-                href="tel:+916301022795"
+                href="tel:+916302111807"
                 className="transition-colors hover:text-white"
                 aria-label="Call Hip Hip Videos"
               >
-                +91 6301022795
+                +91 63021 11807
               </a>
 
-              <span className="hidden sm:inline text-white/35">•</span>
+              <span className="hidden text-white/35 sm:inline">•</span>
 
               <a
                 href="mailto:info@hiphipvideos.com"

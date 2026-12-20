@@ -355,7 +355,7 @@ export default function ConnectQuoteSection() {
             {/* BUDGET */}
             <div>
               <label htmlFor="budget" className={labelClass}>
-                Estimated Budget
+                Budget
               </label>
 
               <select

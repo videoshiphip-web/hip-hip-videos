@@ -41,20 +41,11 @@ const services = [
 
 const socialLinks = [
   {
-    src: "/icon 1.svg",
-    alt: "LinkedIn",
-    href: "https://www.linkedin.com/",
-  },
-  {
     src: "/icon 2.svg",
     alt: "YouTube",
     href: "https://www.youtube.com/",
   },
-  {
-    src: "/icon 3.svg",
-    alt: "Facebook",
-    href: "https://www.facebook.com/",
-  },
+
   {
     src: "/icon 4.svg",
     alt: "Instagram",
