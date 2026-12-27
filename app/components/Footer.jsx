@@ -4,37 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { industryLinks as industries } from "../industries/links";
-
-/* =========================================
-   VIDEO CREATION SERVICES
-========================================= */
-
-const services = [
-  {
-    name: "Commercial Video Creation",
-    href: "/services/commercial-video-production",
-  },
-  {
-    name: "Business Video Creation",
-    href: "/services/corporate-video-production",
-  },
-  {
-    name: "Product Video Creation",
-    href: "/services/product-video-production",
-  },
-  {
-    name: "Explainer Video Creation",
-    href: "/services/explainer-videos",
-  },
-  {
-    name: "AI Video Creation",
-    href: "/services",
-  },
-  {
-    name: "Motion Graphics & Animation",
-    href: "/services/motion-graphics",
-  },
-];
+import { serviceLinks as services } from "../services/links";
 
 /* =========================================
    SOCIAL LINKS

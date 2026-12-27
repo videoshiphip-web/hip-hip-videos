@@ -1,6 +1,7 @@
 import { caseStudies } from "./case-studies/data";
 import { industryPages } from "./industries/data";
 import { locationLinks } from "./locations/data";
+import { servicePages } from "./services/data";
 
 const baseUrl = "https://hiphipvideos.com";
 
@@ -27,21 +28,8 @@ export default function sitemap() {
   }));
 
   // Services
-  const services = [
-    "commercial-video-production",
-    "corporate-video-production",
-    "product-video-production",
-    "explainer-videos",
-    "pitch-videos",
-    "franchise-videos",
-    "fashion-video-production",
-    "real-estate-video-production",
-    "d2c-video-production",
-    "saas-video-production",
-    "3d-product-animation",
-    "motion-graphics",
-  ].map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
+  const services = servicePages.map(({ path }) => ({
+    url: `${baseUrl}${path}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.9,

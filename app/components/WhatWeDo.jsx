@@ -15,7 +15,7 @@ const services = [
     title: "Business Video Creation",
     description:
       "Company profile videos, brand stories and corporate communication content that showcase your business identity, services and vision.",
-    href: "/services/corporate-video-production",
+    href: "/services/explainer-videos",
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
   },
@@ -79,7 +79,7 @@ export default function WhatWeDo() {
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-6">
           {services.map((service, index) => (
             <motion.article
-              key={service.href}
+              key={service.title}
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}

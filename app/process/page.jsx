@@ -148,7 +148,7 @@ const productionTypes = [
   },
   {
     title: "Corporate Videos",
-    href: "/services/corporate-video-production",
+    href: "/services/explainer-videos",
   },
   {
     title: "Product Videos",
@@ -160,11 +160,11 @@ const productionTypes = [
   },
   {
     title: "3D Product Animation",
-    href: "/services/3d-product-animation",
+    href: "/services/animation-motion-graphics",
   },
   {
     title: "Motion Graphics",
-    href: "/services/motion-graphics",
+    href: "/services/animation-motion-graphics",
   },
 ];
 
@@ -488,7 +488,7 @@ export default function ProcessPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {productionTypes.map((item) => (
               <Link
-                key={item.href}
+                key={item.title}
                 href={item.href}
                 className="rounded-xl border border-white/10 bg-white/[0.025] px-5 py-5 text-sm font-semibold text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/30 hover:text-[#CCFF00]"
               >

@@ -7,14 +7,20 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/quote", permanent: true },
       { source: "/work", destination: "/portfolio", permanent: true },
       { source: "/services/commercial-video-creation", destination: "/services/commercial-video-production", permanent: true },
-      { source: "/services/business-video-creation", destination: "/services/corporate-video-production", permanent: true },
+      { source: "/services/business-video-creation", destination: "/services/explainer-videos", permanent: true },
       { source: "/services/product-video-creation", destination: "/services/product-video-production", permanent: true },
       { source: "/services/explainer-video-creation", destination: "/services/explainer-videos", permanent: true },
-      { source: "/services/motion-graphics-animation", destination: "/services/motion-graphics", permanent: true },
+      { source: "/services/motion-graphics-animation", destination: "/services/animation-motion-graphics", permanent: true },
+      // Service pages that have been combined with another page.
+      { source: "/services/corporate-video-production", destination: "/services/explainer-videos", permanent: true },
+      { source: "/services/3d-product-animation", destination: "/services/animation-motion-graphics", permanent: true },
+      { source: "/services/motion-graphics", destination: "/services/animation-motion-graphics", permanent: true },
+      { source: "/services/fashion-video-production", destination: "/industries/fashion", permanent: true },
+      { source: "/services/d2c-video-production", destination: "/industries/d2c-brands", permanent: true },
       // Industry pages that have been combined with another page.
       { source: "/industries/apps-saas", destination: "/services/saas-video-production", permanent: true },
       { source: "/industries/real-estate", destination: "/services/real-estate-video-production", permanent: true },
-      { source: "/industries/corporate", destination: "/services/corporate-video-production", permanent: true },
+      { source: "/industries/corporate", destination: "/services/explainer-videos", permanent: true },
       { source: "/industries/consumer-products", destination: "/industries/d2c-brands", permanent: true },
       { source: "/industries/automotive", destination: "/industries", permanent: false },
       // Old case study addresses open the main Case Studies page.

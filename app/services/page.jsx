@@ -1,658 +1,275 @@
+import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
+import {
+  breadcrumbs,
+  buttonBlack,
+  ContactPanel,
+  Faqs,
+  faqSchema,
+  heading,
+  SITE_URL,
+  StructuredData,
+} from "../locations/parts";
+import { getService, serviceCards, serviceFaqs, servicePages } from "./data";
+import { ServiceDrawing } from "./drawings";
 
-const SITE_URL = "https://www.hiphipvideos.com"; // ← replace with your real production domain
+const title = "Video Creation Services: AI and Animation";
+const description =
+  "AI and animated video creation services: product ads, demos, app, real estate, franchise and pitch videos, and explainers. No camera, crew or studio.";
 
-// ---------------------------------------------------------------------------
-// SEO METADATA
-// No `keywords` meta tag — Google ignores it for ranking and it reads as
-// keyword-stuffing under Google's spam policies. Relevance comes from the
-// H1, body copy, internal links, and structured data below.
-// ---------------------------------------------------------------------------
 export const metadata = {
-  title: "Video Production Services in Hyderabad | HipHipVideos",
-  description:
-    "Explore professional video production services from HipHipVideos, including commercial, corporate, product, explainer, pitch, fashion, franchise, real estate, D2C and SaaS videos.",
-  alternates: {
-    canonical: "/services",
-  },
+  title,
+  description,
+  alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
-    title: "Video Production Services in Hyderabad | HipHipVideos",
-    description:
-      "Commercial, corporate, product, explainer, pitch, fashion, franchise, real estate, D2C and SaaS video production for brands and businesses in Hyderabad and beyond.",
+    title,
+    description,
     url: `${SITE_URL}/services`,
     siteName: "HipHipVideos",
     type: "website",
-    locale: "en_IN",
-    images: [
-      {
-        url: `${SITE_URL}/og/services-og.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "HipHipVideos — Video Production Services",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Video Production Services in Hyderabad | HipHipVideos",
-    description:
-      "Commercial, corporate, product, explainer, pitch, fashion, franchise, real estate, D2C and SaaS video production services.",
-    images: [`${SITE_URL}/og/services-og.jpg`],
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 
-// ---------------------------------------------------------------------------
-// SERVICE DATA — each entry now carries a longer description and a "who
-// it's for" line so the grid, the detail rail below it, and the JSON-LD
-// ItemList all draw from one source of truth.
-// ---------------------------------------------------------------------------
-const services = [
-  {
-    title: "Commercial Video Production",
-    description:
-      "High-impact commercial videos and advertisements designed to communicate your brand, product and campaign message across TV, digital and social placements.",
-    who: "Brands running paid campaigns, product launches or seasonal promotions that need broadcast-ready video.",
-    href: "/services/commercial-video-production",
-  },
-  {
-    title: "Corporate Video Production",
-    description:
-      "Professional corporate films, company profile videos and brand stories that communicate your business, culture and values clearly to clients, partners and investors.",
-    who: "Established businesses that need a polished company profile, culture film or leadership message.",
-    href: "/services/corporate-video-production",
-  },
-  {
-    title: "Product Video Production",
-    description:
-      "Creative product videos that demonstrate features, benefits and real customer experiences through strong visual storytelling and clear demonstrations.",
-    who: "Physical and digital product companies preparing for launch, retail listings or performance marketing.",
-    href: "/services/product-video-production",
-  },
-  {
-    title: "Explainer Videos",
-    description:
-      "Clear, concise explainer videos that simplify products, services, technology, SaaS platforms and complex ideas into a story a first-time viewer can follow.",
-    who: "Startups and SaaS companies whose product or process needs a simple, fast introduction.",
-    href: "/services/explainer-videos",
-  },
-  {
-    title: "Pitch Videos",
-    description:
-      "Professional pitch videos designed to help startups and businesses communicate their idea, product and opportunity to investors, partners and stakeholders.",
-    who: "Founders raising a round, entering an accelerator or pitching a new partnership.",
-    href: "/services/pitch-videos",
-  },
-  {
-    title: "Franchise Videos",
-    description:
-      "Franchise marketing and promotional videos created to communicate business opportunities, unit economics and brand value to prospective franchisees.",
-    who: "Franchisors recruiting new franchise partners across cities or regions.",
-    href: "/services/franchise-videos",
-  },
-  {
-    title: "Fashion Video Production",
-    description:
-      "Fashion films, lookbooks, campaign videos and branded visual content created for fashion brands, designers, stylists and lifestyle businesses.",
-    who: "Fashion labels and designers launching a collection, campaign or seasonal lookbook.",
-    href: "/services/fashion-video-production",
-  },
-  {
-    title: "Real Estate Video Production",
-    description:
-      "Property films, project walkthroughs and real estate marketing content designed to showcase developments, amenities and neighbourhoods to prospective buyers.",
-    who: "Developers and real estate brokers marketing residential or commercial projects.",
-    href: "/services/real-estate-video-production",
-  },
-  {
-    title: "D2C Video Production",
-    description:
-      "Product-focused video content for D2C brands and ecommerce businesses, built for launches, performance campaigns and digital advertising placements.",
-    who: "D2C and ecommerce brands running performance marketing on Meta, Google or Amazon.",
-    href: "/services/d2c-video-production",
-  },
-  {
-    title: "SaaS Video Production",
-    description:
-      "SaaS product videos, demos, explainers and launch content that make software easier for prospects, customers and internal teams to understand and adopt.",
-    who: "SaaS companies onboarding new users or supporting a sales and marketing funnel.",
-    href: "/services/saas-video-production",
-  },
-];
+const wide = "mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10";
+const rounded = "rounded-[20px] sm:rounded-3xl";
+const cardName =
+  "font-semibold leading-[1.15] tracking-[-0.03em] underline-offset-[6px] group-hover:underline";
+const faqs = serviceFaqs.map(([question, answer]) => ({ question, answer }));
 
-const process = [
-  [
-    "01",
-    "Creative Strategy",
-    "Every project starts with a conversation, not a camera. We align on your audience, the message you need to land, the platforms the video will live on and the outcome you're measuring against. This stage sets the creative direction so every later decision, from location to music, serves the same goal.",
-  ],
-  [
-    "02",
-    "Pre-Production",
-    "Scripting, storyboarding, casting, location scouting and shot planning happen here. A clear pre-production plan is what lets a shoot day run on schedule instead of improvising on set, and it's where budget and timeline get locked in.",
-  ],
-  [
-    "03",
-    "Production",
-    "Filming with the crew, camera and lighting setup the concept calls for, whether that's a single-location interview or a multi-day shoot across sites. Direction stays focused on getting footage that will actually cut together in the edit.",
-  ],
-  [
-    "04",
-    "Post-Production",
-    "Editing, colour grading, motion graphics, sound design and mixing turn raw footage into a finished film. We deliver in the aspect ratios and formats each platform needs, from a 16:9 hero video to vertical cuts for Reels and Shorts.",
-  ],
-];
-
-const industries = [
-  {
-    title: "Startups & SaaS",
-    blurb:
-      "Product demos, explainers and pitch videos that turn a complex product into a story a first-time viewer understands in under two minutes.",
+const photos = {
+  "product-ads": {
+    src: "/industry-images/shoes.jpg",
+    alt: "Neeman’s slip-on shoes in several colours",
   },
-  {
-    title: "D2C & Ecommerce",
-    blurb:
-      "Scroll-stopping product and campaign videos built for Meta, Google and Amazon performance placements, not just brand awareness.",
+  "product-demos": {
+    src: "/service-images/borosil-stove.jpg",
+    alt: "Borosil glass container of curry over a gas flame",
   },
-  {
-    title: "Real Estate & Development",
-    blurb:
-      "Project walkthroughs and property films that help buyers picture themselves in the space before they visit the site.",
-  },
-  {
-    title: "Fashion & Lifestyle",
-    blurb:
-      "Campaign films and lookbooks with the visual polish fashion audiences expect from a brand they're about to follow or buy from.",
-  },
-  {
-    title: "Franchise Businesses",
-    blurb:
-      "Recruitment-focused videos that make the business opportunity and unit economics clear to a prospective franchise partner.",
-  },
-  {
-    title: "Corporate & Enterprise",
-    blurb:
-      "Company profiles, leadership messages and culture films for internal communication, investor updates and B2B sales enablement.",
-  },
-];
-
-const deliverables = [
-  "Full-length hero video for your website, YouTube channel or investor deck",
-  "Vertical and square cutdowns optimised for Instagram, YouTube Shorts and LinkedIn",
-  "Raw and graded footage where agreed in scope",
-  "Motion graphics, on-screen text and subtitle files for accessibility and silent autoplay",
-  "Licensed music and sound design mixed for both headphone and mobile-speaker playback",
-  "Source project files or a shareable archive, depending on your production package",
-];
-
-const faqs = [
-  {
-    question:
-      "What video production services does HipHipVideos offer in Hyderabad?",
-    answer:
-      "HipHipVideos offers commercial, corporate, product, explainer, pitch, franchise, fashion, real estate, D2C and SaaS video production, covering everything from concept and scripting to filming, editing and final delivery.",
-  },
-  {
-    question: "Does HipHipVideos work with businesses outside Hyderabad?",
-    answer:
-      "Yes. While HipHipVideos is based in Hyderabad, Telangana, the team produces video content for brands and businesses across India and takes on remote and travel projects depending on scope.",
-  },
-  {
-    question: "How long does a typical video production project take?",
-    answer:
-      "Timelines vary by service and scope, but most projects move through creative strategy, pre-production, filming and post-production within a few weeks. Exact timelines are confirmed during the discovery call.",
-  },
-  {
-    question: "How do I get a quote for a video project?",
-    answer:
-      "Start with a free discovery call. Share your goals, timeline and budget, and HipHipVideos will recommend the right service and provide a tailored quote.",
-  },
-  {
-    question: "Can HipHipVideos handle both filming and editing in-house?",
-    answer:
-      "Yes. Production and post-production, including filming, editing, motion graphics and sound design, are handled end-to-end so you work with one team from idea to final video.",
-  },
-  {
-    question: "What formats and aspect ratios are included in delivery?",
-    answer:
-      "Standard delivery includes the primary hero video plus platform-specific cutdowns for vertical and square placements, so you get assets ready for your website, YouTube, Instagram and LinkedIn from a single shoot.",
-  },
-  {
-    question: "Do you write the script, or do we provide one?",
-    answer:
-      "Either works. HipHipVideos can develop the script and storyboard as part of the creative strategy stage, or refine and shoot from a script your team has already prepared.",
-  },
-];
-
-// ---------------------------------------------------------------------------
-// JSON-LD STRUCTURED DATA
-// - ItemList of Service entries for the service hub
-// - BreadcrumbList for hub position in the site hierarchy
-// - FAQPage so eligible FAQs can surface as rich results
-// Structured data helps Google understand the page; it does not guarantee
-// rankings or rich-result display.
-// ---------------------------------------------------------------------------
-const serviceListJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Video Production Services",
-  itemListElement: services.map((service, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Service",
-      name: service.title,
-      description: service.description,
-      url: `${SITE_URL}${service.href}`,
-      provider: {
-        "@type": "Organization",
-        name: "HipHipVideos",
-        url: SITE_URL,
-        areaServed: {
-          "@type": "City",
-          name: "Hyderabad",
-        },
-      },
-    },
-  })),
 };
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Services",
-      item: `${SITE_URL}/services`,
-    },
-  ],
-};
+const steps = [
+  ["Tell us the goal", "Share your product, who it’s for and when you need the video."],
+  ["Approve the idea", "You see the script and still frames before anything moves."],
+  ["We create it", "Scenes, voice, music and text, all made on screen by our team."],
+  ["You get every size", "Wide, square and vertical files, ready for each place you post."],
+];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
+function Card({ service }) {
+  const photo = photos[service.slug];
+
+  return (
+    <Link href={service.path} className="group block">
+      {photo ? (
+        <div className={`relative aspect-video overflow-hidden bg-neutral-200 ${rounded}`}>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            preload
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+          />
+        </div>
+      ) : (
+        <div
+          className={`bg-neutral-100 p-6 transition-colors group-hover:bg-neutral-200 sm:p-8 ${rounded}`}
+        >
+          <ServiceDrawing slug={service.slug} className="w-full" />
+        </div>
+      )}
+      <h3 className={`mt-5 text-[26px] ${photo ? "lg:text-[30px]" : ""} ${cardName}`}>
+        {service.name}
+      </h3>
+      <p className="mt-2 text-[17px] leading-relaxed text-neutral-600">
+        {service.short}
+      </p>
+    </Link>
+  );
+}
+
+function Method({ href, name, text, button, children }) {
+  return (
+    <Link href={href} className="group block">
+      <div
+        className={`relative aspect-[4/3] overflow-hidden bg-[#1c1c1c] ${rounded}`}
+      >
+        {children}
+      </div>
+      <h3 className="mt-6 text-[28px] font-semibold leading-[1.15] tracking-[-0.03em] lg:text-[32px]">
+        {name}
+      </h3>
+      <p className="mt-3 max-w-[520px] text-lg leading-[1.6] text-neutral-300">
+        {text}
+      </p>
+      <span className="mt-6 inline-flex min-h-[52px] items-center rounded-full border border-neutral-500 px-6 font-semibold transition-colors group-hover:bg-white group-hover:text-black">
+        {button}
+      </span>
+    </Link>
+  );
+}
+
+function Saving({ title: name }) {
+  return (
+    <div>
+      <h3 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] lg:text-[32px]">
+        {name}
+      </h3>
+      <p className="mt-7 text-neutral-700">A conventional shoot</p>
+      <div className="mt-2 h-11 rounded-[10px] bg-neutral-400" />
+      <p className="mt-4 font-semibold">Created on screen</p>
+      <div className="mt-2 h-11 w-[10%] rounded-[10px] bg-neutral-950" />
+    </div>
+  );
+}
 
 export default function ServicesPage() {
+  const ai = getService("ai-video");
+  const animation = getService("animation");
+
   return (
-    <main className="bg-black text-white">
-      {/* JSON-LD — rendered once, kept out of the visual tree */}
-      <Script
-        id="services-list-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceListJsonLd) }}
-      />
-      <Script
-        id="services-breadcrumb-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <Script
-        id="services-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+    <div className="bg-white text-neutral-950">
+      <StructuredData
+        data={[
+          breadcrumbs([
+            ["Home", "/"],
+            ["Services", "/services"],
+          ]),
+          {
+            "@type": "ItemList",
+            name: "HipHipVideos services",
+            itemListElement: servicePages.map((service, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: service.name,
+              url: `${SITE_URL}${service.path}`,
+            })),
+          },
+          faqSchema(faqs),
+        ]}
       />
 
-      {/* Visible breadcrumb — mirrors the BreadcrumbList schema above */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mx-auto max-w-[1440px] px-6 pt-8 lg:px-12"
+      <section
+        className={`${wide} flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pb-14 pt-8 md:pb-[72px] md:pt-16 lg:flex-nowrap`}
       >
-        <ol className="flex items-center gap-2 text-xs text-white/40">
-          <li>
-            <Link href="/" className="hover:text-[#CCFF00]">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li className="text-white/70" aria-current="page">
-            Services
-          </li>
+        <h1 className="max-w-[860px] text-balance text-[44px] font-semibold leading-[1.01] tracking-[-0.05em] sm:text-[62px] lg:text-[84px]">
+          Video creation services, without the shoot
+        </h1>
+        <div className="max-w-[420px] lg:w-[400px] lg:shrink-0">
+          <p className="text-lg leading-[1.65] text-neutral-600">
+            We create product, app and business videos on screen, with AI and
+            animation. Tell us what the video has to do and we’ll take it from
+            there.
+          </p>
+          <Link href="/quote" className={`mt-6 ${buttonBlack}`}>
+            Get a Free Quote
+          </Link>
+        </div>
+      </section>
+
+      <section className={`${wide} pb-20 md:pb-[120px]`}>
+        <h2 className="text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] lg:text-[48px]">
+          What does your video need to do?
+        </h2>
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-12 lg:gap-y-12">
+          {serviceCards.slice(0, 2).map((service) => (
+            <Card key={service.slug} service={service} />
+          ))}
+        </div>
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3 lg:mt-12">
+          {serviceCards.slice(2, 5).map((service) => (
+            <Card key={service.slug} service={service} />
+          ))}
+        </div>
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:mt-12">
+          {serviceCards.slice(5).map((service) => (
+            <Card key={service.slug} service={service} />
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-neutral-950 py-16 text-white md:py-28">
+        <div className={wide}>
+          <h2 className={heading}>Two ways to make it</h2>
+          <div className="mt-10 grid gap-x-6 gap-y-14 md:mt-14 md:grid-cols-2">
+            <Method
+              href={ai.path}
+              name="AI video"
+              text="Best when it should look real: people, places, food, fabric and light."
+              button="See AI video"
+            >
+              <Image
+                src={ai.hero.src}
+                alt={ai.hero.alt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-right"
+              />
+            </Method>
+            <Method
+              href={animation.path}
+              name="Animation & motion graphics"
+              text="Best when it needs explaining: inner parts, screens, numbers and ideas."
+              button="See animation"
+            >
+              <ServiceDrawing slug="animation" className="h-full w-full" />
+            </Method>
+          </div>
+          <p className="mt-14 max-w-[760px] text-lg leading-[1.6] text-neutral-300 sm:text-xl">
+            Not sure which one you need? Many videos use both. We’ll suggest
+            what fits your product and your budget.
+          </p>
+        </div>
+      </section>
+
+      <section
+        className={`${wide} flex flex-wrap items-end justify-between gap-x-16 gap-y-8 py-20 md:py-[120px]`}
+      >
+        <h2 className="text-[48px] font-semibold leading-none tracking-[-0.05em] sm:text-[68px] lg:text-[92px]">
+          <span className="block">No camera. </span>
+          <span className="block">No crew. </span>
+          <span className="block">No studio.</span>
+        </h2>
+        <p className="max-w-[440px] text-lg leading-[1.65] text-neutral-700 sm:text-[19px]">
+          We don’t shoot video. If you already have footage, we can add
+          graphics, effects and new scenes to it.
+        </p>
+      </section>
+
+      <section className="px-3 sm:px-5 md:px-6">
+        <div className="rounded-[20px] bg-neutral-100 p-6 py-12 sm:rounded-[28px] sm:p-12 md:rounded-[32px] lg:p-[72px]">
+          <h2 className="text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[44px] lg:text-[56px]">
+            What that saves you
+          </h2>
+          <div className="mt-10 grid gap-14 md:grid-cols-2 lg:mt-14 lg:gap-[72px]">
+            <Saving title="Up to 90% less budget" />
+            <Saving title="In as little as 10% of the time" />
+          </div>
+          <p className="mt-12 max-w-[760px] text-[17px] leading-[1.6] text-neutral-700">
+            The saving depends on the video. Your quote will show the exact
+            price and delivery date.
+          </p>
+        </div>
+      </section>
+
+      <section className={`${wide} pt-20 md:pt-[120px]`}>
+        <h2 className={heading}>How it works</h2>
+        <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+          {steps.map(([name, text], index) => (
+            <li key={name} className="border-t-2 border-neutral-950 pt-5">
+              <p className="text-[17px] text-neutral-500">Step {index + 1}</p>
+              <h3 className="mt-3 text-[26px] font-semibold leading-[1.2] tracking-[-0.03em]">
+                {name}
+              </h3>
+              <p className="mt-3 text-[17px] leading-[1.65] text-neutral-600">
+                {text}
+              </p>
+            </li>
+          ))}
         </ol>
-      </nav>
-
-      {/* HERO */}
-      <section className="relative overflow-hidden py-24 sm:py-28 md:py-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[450px] w-[450px] -translate-x-1/2 rounded-full bg-[#CCFF00]/5 blur-[150px]"
-        />
-
-        <div className="relative mx-auto max-w-[1440px] px-6 text-center lg:px-12">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00] sm:text-sm">
-            HipHipVideos Services
-          </p>
-
-          <h1 className="mx-auto max-w-5xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            Video Production Services for{" "}
-            <span className="text-[#CCFF00]">Brands & Businesses</span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
-            HipHipVideos is a video production company in Hyderabad providing
-            end-to-end services for brands, startups and businesses. From
-            creative concept and pre-production to filming, editing and final
-            delivery, we create visual content built around your audience and
-            business objectives.
-          </p>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/quote"
-              className="inline-flex items-center justify-center rounded-lg bg-[#CCFF00] px-7 py-3 font-bold text-black transition hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(204,255,0,0.25)]"
-            >
-              Get a Free Discovery Call
-            </Link>
-
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center justify-center rounded-lg border border-white/15 px-7 py-3 font-semibold text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
-            >
-              View Our Portfolio
-            </Link>
-          </div>
-        </div>
       </section>
 
-      {/* INTRO / WHY VIDEO — added long-form context paragraph for depth */}
-      <section className="border-t border-white/10 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-12">
-          <p className="text-base leading-7 text-white/50 sm:text-lg sm:leading-8">
-            Video has become the primary way businesses explain what they do,
-            build trust with an audience and convert attention into action.
-            Whether you're launching a product, raising a round, opening a
-            franchise or marketing a property, the right video format changes
-            how quickly a viewer understands your offer and how likely they are
-            to act on it. HipHipVideos works across ten core service lines so
-            you're not forcing your project into a one-size-fits-all package —
-            each service below is scoped, shot and edited for the specific
-            outcome it's meant to drive.
-          </p>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section
-        aria-labelledby="services-list-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              Our Services
-            </p>
-
-            <h2
-              id="services-list-heading"
-              className="text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              Video Production for Different Business Needs
-            </h2>
-
-            <p className="mt-5 text-base leading-7 text-white/50 sm:text-lg">
-              Choose the video production service that matches your campaign,
-              product, audience or business objective.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-            {services.map((service, index) => (
-              <Link
-                key={service.href}
-                href={service.href}
-                aria-label={`${service.title} — explore this service`}
-                className="group rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#CCFF00]/30 hover:bg-white/[0.045]"
-              >
-                <span className="text-sm font-semibold text-[#CCFF00]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <h3 className="mt-5 text-xl font-bold transition-colors group-hover:text-[#CCFF00]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-4 text-sm leading-6 text-white/50">
-                  {service.description}
-                </p>
-
-                <p className="mt-3 text-xs leading-5 text-white/35">
-                  <span className="font-semibold text-white/50">
-                    Best for:{" "}
-                  </span>
-                  {service.who}
-                </p>
-
-                <div className="mt-7 text-sm font-semibold text-white/50 transition-colors group-hover:text-[#CCFF00]">
-                  Explore Service →
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROCESS — expanded with a paragraph per stage */}
-      <section
-        aria-labelledby="process-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="max-w-4xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              End-to-End Production
-            </p>
-
-            <h2
-              id="process-heading"
-              className="text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              From Idea to Final Video
-            </h2>
-
-            <p className="mt-5 text-base leading-7 text-white/50 sm:text-lg">
-              Our production workflow covers creative strategy, scripting,
-              pre-production, filming, editing, motion graphics, sound design
-              and final delivery.
-            </p>
-          </div>
-
-          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map(([number, title, blurb]) => (
-              <li
-                key={number}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
-              >
-                <span className="text-sm font-semibold text-[#CCFF00]">
-                  {number}
-                </span>
-
-                <h3 className="mt-4 text-xl font-bold">{title}</h3>
-                <p className="mt-3 text-sm leading-6 text-white/50">{blurb}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* INDUSTRIES / USE CASES */}
-      <section
-        aria-labelledby="industries-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              Industries We Work With
-            </p>
-
-            <h2
-              id="industries-heading"
-              className="text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              Built for Your Sector, Not a Generic Template
-            </h2>
-
-            <p className="mt-5 text-base leading-7 text-white/50 sm:text-lg">
-              Every industry has different expectations for pacing, visuals and
-              tone. Here's how our service lines map to the sectors we work with
-              most.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((industry) => (
-              <div
-                key={industry.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
-              >
-                <h3 className="text-lg font-bold">{industry.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-white/50">
-                  {industry.blurb}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT YOU GET / DELIVERABLES */}
-      <section
-        aria-labelledby="deliverables-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-4xl px-6 lg:px-12">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            What You Get
-          </p>
-
-          <h2
-            id="deliverables-heading"
-            className="text-3xl font-bold sm:text-4xl md:text-5xl"
-          >
-            Deliverables From Every Project
-          </h2>
-
-          <p className="mt-5 text-base leading-7 text-white/50 sm:text-lg">
-            Exact deliverables depend on the service and scope agreed during
-            your discovery call, but most projects include:
-          </p>
-
-          <ul className="mt-8 space-y-4">
-            {deliverables.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-sm leading-6 text-white/60 sm:text-base"
-              >
-                <span aria-hidden="true" className="mt-0.5 text-[#CCFF00]">
-                  ✓
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* HYDERABAD — LOCAL RELEVANCE, expanded */}
-      <section className="border-t border-white/10 py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            Hyderabad Video Production
-          </p>
-
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-            Video Production Company in Hyderabad
-          </h2>
-
-          <p className="mt-5 text-base leading-7 text-white/50 sm:text-lg">
-            Based in Hyderabad, Telangana, HipHipVideos works with brands,
-            startups and businesses on commercial, corporate, product,
-            explainer, advertising and branded video projects. Being local means
-            faster turnaround on scouting and shoot days across Hyderabad and
-            Secunderabad, and a crew that already knows the permissions,
-            locations and vendors a shoot needs — while we also travel for
-            projects that call for it, across Telangana and beyond.
-          </p>
-
-          <Link
-            href="/quote"
-            className="mt-8 inline-flex rounded-lg bg-[#CCFF00] px-7 py-3 font-bold text-black"
-          >
-            Start Your Video Project
-          </Link>
-        </div>
-      </section>
-
-      {/* FAQ — mirrors the FAQPage JSON-LD above */}
-      <section
-        aria-labelledby="faq-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-4xl px-6 lg:px-12">
-          <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            FAQs
-          </p>
-
-          <h2
-            id="faq-heading"
-            className="text-center text-3xl font-bold sm:text-4xl md:text-5xl"
-          >
-            Common Questions
-          </h2>
-
-          <div className="mt-12 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.025]">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group p-6 sm:p-7">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
-                  <span>{faq.question}</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-[#CCFF00] transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 text-sm leading-6 text-white/50">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FINAL CTA */}
-      <section className="border-t border-white/10 py-20 sm:py-24">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">
-            Have a Video Project in Mind?
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-white/50">
-            Tell us about your idea, campaign or product and let's explore how
-            HipHipVideos can turn it into a strong visual story.
-          </p>
-
-          <Link
-            href="/quote"
-            className="mt-8 inline-flex rounded-lg bg-[#CCFF00] px-8 py-3 font-bold text-black transition hover:-translate-y-1"
-          >
-            Get a Free Discovery Call
-          </Link>
-        </div>
-      </section>
-    </main>
+      <Faqs title="Common questions" items={faqs} />
+      <ContactPanel title="Tell us what you need" />
+    </div>
   );
 }

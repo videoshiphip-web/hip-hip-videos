@@ -9,11 +9,11 @@ const image = (file) => `/industry-images/${file}`;
 const ads = "/services/commercial-video-production";
 const demo = "/services/product-video-production";
 const explainer = "/services/explainer-videos";
-const animation = "/services/3d-product-animation";
-const motion = "/services/motion-graphics";
+const animation = "/services/animation-motion-graphics";
+const motion = "/services/animation-motion-graphics";
 const franchise = "/services/franchise-videos";
 const pitch = "/services/pitch-videos";
-const corporate = "/services/corporate-video-production";
+const corporate = "/services/explainer-videos";
 
 export const industryPages = [
   {

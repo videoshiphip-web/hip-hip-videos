@@ -5,37 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { industryLinks as industries } from "../industries/links";
+import { serviceLinks as services } from "../services/links";
 import { locationLinks } from "../locations/data";
 
-const services = [
-  {
-    name: "Commercial Video Production",
-    href: "/services/commercial-video-production",
-  },
-  {
-    name: "Corporate Video Production",
-    href: "/services/corporate-video-production",
-  },
-  {
-    name: "Product Video Production",
-    href: "/services/product-video-production",
-  },
-  { name: "Explainer Videos", href: "/services/explainer-videos" },
-  { name: "Pitch Videos", href: "/services/pitch-videos" },
-  { name: "Franchise Videos", href: "/services/franchise-videos" },
-  {
-    name: "Fashion Video Production",
-    href: "/services/fashion-video-production",
-  },
-  {
-    name: "Real Estate Video Production",
-    href: "/services/real-estate-video-production",
-  },
-  { name: "D2C Video Production", href: "/services/d2c-video-production" },
-  { name: "SaaS Video Production", href: "/services/saas-video-production" },
-  { name: "3D Product Animation", href: "/services/3d-product-animation" },
-  { name: "Motion Graphics", href: "/services/motion-graphics" },
-];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
