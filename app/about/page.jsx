@@ -1,585 +1,718 @@
+import Image from "next/image";
 import Link from "next/link";
 
+const SITE_URL = "https://www.hiphipvideos.com";
+
+/* =========================================
+   SEO
+   The site layout adds "| HipHipVideos" to the title.
+========================================= */
+
+const title = "About Us: AI & Animation Video Creation Company";
+const description =
+  "HipHipVideos is a video creation company in Hyderabad, India. We make product ads, explainers and brand videos with AI, 2D and 3D animation. No shoot needed.";
+
 export const metadata = {
-  title: "About HipHipVideos | Video Production Company in Hyderabad",
-  description:
-    "Learn about HipHipVideos, a creative video production company in Hyderabad creating commercial, corporate, product, explainer, advertising and branded videos for businesses across India.",
-  alternates: {
-    canonical: "/about",
-  },
+  title,
+  description,
+  alternates: { canonical: "/about" },
   openGraph: {
-    title: "About HipHipVideos | Video Production Company in Hyderabad",
-    description:
-      "Meet HipHipVideos, a Hyderabad-based video production company creating strategic visual content for brands, startups and businesses.",
+    title: `${title} | HipHipVideos`,
+    description,
     url: "/about",
+    siteName: "HipHipVideos",
     type: "website",
+    images: [{ url: "/about-images/hero.jpg", width: 1600, height: 900 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | HipHipVideos`,
+    description,
+    images: ["/about-images/hero.jpg"],
   },
 };
 
-const capabilities = [
+/* =========================================
+   CONTENT: edit the text here
+========================================= */
+
+const phone = { label: "+91 63010 22795", number: "916301022795" };
+
+const weDo = [
+  "Create videos from a brief, a script or a product photo",
+  "Animate products, apps and ideas in 2D and 3D",
+  "Generate realistic scenes and visuals with AI",
+  "Add graphics and effects to footage you already have",
+];
+
+const weDont = [
+  "Camera shoots or on-location filming",
+  "Event or conference coverage",
+  "Wedding films",
+  "Videographer or crew hire",
+];
+
+const savings = [
   {
-    number: "01",
-    title: "Creative Strategy",
-    description:
-      "We develop concepts and visual directions around your brand, audience, message and business objective.",
+    name: "Budget",
+    text: "You don’t pay for a crew, cameras, actors, travel, sets or location permits. The money goes into the video itself.",
   },
   {
-    number: "02",
-    title: "Pre-Production",
-    description:
-      "Scripts, storyboards, locations, casting, production planning and shot lists are prepared before filming.",
-  },
-  {
-    number: "03",
-    title: "Video Production",
-    description:
-      "Professional direction, cinematography, lighting and production bring your creative concept to life.",
-  },
-  {
-    number: "04",
-    title: "Post-Production",
-    description:
-      "Editing, color grading, sound design, motion graphics, animation and visual effects complete the final video.",
+    name: "Time",
+    text: "No scouting, casting, shoot dates or weather delays. If a scene needs to change, we change it on screen without a reshoot.",
   },
 ];
 
 const services = [
   {
-    title: "Commercial Video Production",
-    description:
-      "High-impact commercials and advertising videos designed to capture attention and communicate your brand.",
+    name: "Product Ads",
+    text: "Ads that make physical products look their best, for social media and digital campaigns.",
     href: "/services/commercial-video-production",
   },
   {
-    title: "Corporate Video Production",
-    description:
-      "Corporate films, company stories and professional business videos that communicate your organization clearly.",
-    href: "/services/corporate-video-production",
-  },
-  {
-    title: "Product Video Production",
-    description:
-      "Product videos that demonstrate features, benefits, functionality and customer experience.",
+    name: "Product Demo Videos",
+    text: "Clear demonstrations of features and use, for product listings, websites and catalogues.",
     href: "/services/product-video-production",
   },
   {
-    title: "Explainer Videos",
-    description:
-      "Clear visual stories that simplify products, services, technology and complex ideas.",
+    name: "Apps & SaaS Videos",
+    text: "Walkthroughs, feature videos and explainers that make software easy to understand.",
+    href: "/services/saas-video-production",
+  },
+  {
+    name: "Real Estate Videos",
+    text: "Project launches, architectural visualisation and property promos.",
+    href: "/services/real-estate-video-production",
+  },
+  {
+    name: "Franchise Videos",
+    text: "Present your business model and opportunity to future franchise partners.",
+    href: "/services/franchise-videos",
+  },
+  {
+    name: "Pitch Videos",
+    text: "Tell your startup or proposal story to investors and decision makers.",
+    href: "/services/pitch-videos",
+  },
+  {
+    name: "Business Explainers",
+    text: "Services, processes and brand stories, explained simply.",
     href: "/services/explainer-videos",
   },
+];
+
+const steps = [
   {
-    title: "3D Product Animation",
-    description:
-      "3D animation for product demonstrations, technology, components and visual storytelling.",
-    href: "/services/3d-product-animation",
+    name: "Brief",
+    text: "You tell us about your product, your audience and what the video should achieve.",
   },
   {
-    title: "Motion Graphics",
-    description:
-      "Motion graphics that make information, branding, data and product features more engaging.",
-    href: "/services/motion-graphics",
+    name: "Script",
+    text: "We write the message and agree the length, tone and language with you.",
+  },
+  {
+    name: "Storyboard",
+    text: "You see the video scene by scene and approve the look before we create it.",
+  },
+  {
+    name: "Creation",
+    text: "We build every scene with AI, animation and motion graphics.",
+  },
+  {
+    name: "Review",
+    text: "You share your feedback and we refine the visuals, voice and music.",
+  },
+  {
+    name: "Delivery",
+    text: "You receive the final files, sized for each platform you need.",
   },
 ];
 
-const industries = [
-  "Apps & SaaS",
-  "Education & EdTech",
-  "Healthcare",
-  "Automotive",
-  "Consumer Products",
-  "D2C Brands",
-  "Real Estate",
-  "Fashion",
-  "Corporate",
-  "Electronics & Gadgets",
-  "Industrial & Manufacturing",
+const work = [
+  {
+    name: "Hidesign",
+    kind: "Product ad",
+    image: "/about-images/bag.jpg",
+    alt: "Tan leather handbag on a white stand",
+  },
+  {
+    name: "Borosil",
+    kind: "Product ad",
+    image: "/about-images/dine.jpg",
+    alt: "Glass dish being served at a family dinner table",
+  },
+  {
+    name: "Sleepy Owl",
+    kind: "Product ad",
+    image: "/about-images/coffee.jpg",
+    alt: "Man drinking coffee in morning light",
+  },
+  {
+    name: "Neeman’s",
+    kind: "Product ad",
+    image: "/about-images/shoe.jpg",
+    alt: "Close-up of a knitted slip-on shoe",
+  },
 ];
 
-const values = [
+// To show a contact number, add it between the quotes, for example: phone: "+1 212 555 0100"
+const places = [
   {
-    title: "Ideas First",
-    description:
-      "Every strong production starts with a clear idea. We focus on the message before deciding how to shoot it.",
+    name: "United States",
+    cities: "New York, San Francisco, Los Angeles, Austin, Miami",
+    sectors: "SaaS, technology, D2C brands, startups and advertising",
+    phone: "",
   },
   {
-    title: "Audience Focused",
-    description:
-      "We create visual content around the people you want to reach, not just around the camera or production.",
+    name: "United Arab Emirates",
+    cities: "Dubai, Abu Dhabi, Sharjah",
+    sectors: "Real estate, luxury brands, corporate businesses and e-commerce",
+    phone: "",
   },
   {
-    title: "Business Mindset",
-    description:
-      "Our goal is to create videos that support communication, marketing, branding and business objectives.",
+    name: "United Kingdom",
+    cities: "London, Manchester, Birmingham",
+    sectors: "SaaS, fashion, e-commerce and corporate brands",
+    phone: "",
   },
   {
-    title: "Attention to Detail",
-    description:
-      "From the first frame to the final sound mix, we care about the details that make a video feel professional.",
+    name: "Saudi Arabia",
+    cities: "Riyadh, Jeddah",
+    sectors: "Real estate, hospitality, corporate brands and advertising",
+    phone: "",
   },
 ];
 
 const faqs = [
   {
-    question: "Who is HipHipVideos?",
+    question: "Is HipHipVideos a video production company?",
     answer:
-      "HipHipVideos is a creative video production company based in Hyderabad, Telangana. We create commercial, corporate, product, explainer, advertising and branded video content for businesses and brands.",
+      "Not in the traditional sense. We are a video creation company. We make videos with AI, animation and motion graphics, as an alternative to hiring a video production company and organising a shoot.",
   },
   {
-    question: "Where is HipHipVideos based?",
+    question: "Do you shoot videos?",
     answer:
-      "HipHipVideos is based in Hyderabad, Telangana, India, and works with businesses and brands across India and beyond.",
+      "No. We don’t offer camera shoots, event coverage or videography. If you already have footage, we can add graphics and effects to it.",
   },
   {
-    question: "What video production services does HipHipVideos provide?",
+    question: "How can it cost up to 90% less?",
     answer:
-      "Our services include commercial video production, corporate video production, product video production, explainer videos, 3D product animation and motion graphics.",
+      "A shoot needs crew, equipment, actors, travel and locations. We create everything digitally, so those costs don’t apply. Your exact saving depends on the length, style and complexity of the video.",
   },
   {
-    question: "Does HipHipVideos work with startups?",
+    question: "How long does a video take?",
     answer:
-      "Yes. We work with startups, established businesses, brands and organizations that need professional video content for marketing, communication, product launches and brand building.",
+      "It can take as little as 10% of the time a conventional shoot needs. We confirm a delivery date with your quote, before any work starts.",
   },
   {
-    question: "Does HipHipVideos work outside Hyderabad?",
+    question: "Do you work with clients outside India?",
     answer:
-      "Yes. Although we are based in Hyderabad, we work with clients across India and can support video production projects in different locations depending on the project requirements.",
+      "Yes. We work online with clients worldwide, and have local contacts in the United States, the United Kingdom, the UAE and Saudi Arabia.",
   },
   {
-    question: "Can HipHipVideos handle complete video production?",
+    question: "What do you need from me to start?",
     answer:
-      "Yes. Our production approach can cover creative concept development, scripting, pre-production, filming, editing, color grading, sound design, motion graphics, animation and final delivery.",
-  },
-  {
-    question: "How can I start a project with HipHipVideos?",
-    answer:
-      "You can contact HipHipVideos through the project inquiry page and share your video requirement, timeline, goals and project details. Our team can then discuss the next steps with you.",
+      "A short brief is enough. Product photos, a logo, a website link or an example of a video you like all help.",
   },
 ];
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "HipHipVideos",
-  url: "https://hiphipvideos.com",
-  logo: "https://hiphipvideos.com/logo.png",
-  description:
-    "Creative video production company in Hyderabad creating commercial, corporate, product, explainer and branded videos.",
-  telephone: "+91 63021 11807",
-  email: "info@hiphipvideos.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Sattva Magnus Commercial Building, Shaikpet, Jubilee Hills",
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "500008",
-    addressCountry: "IN",
-  },
-  areaServed: {
-    "@type": "Country",
-    name: "India",
-  },
-};
+/* =========================================
+   STRUCTURED DATA for Google and AI search
+========================================= */
 
-const breadcrumbSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
+  "@graph": [
     {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://hiphipvideos.com",
+      "@type": "AboutPage",
+      "@id": `${SITE_URL}/about#page`,
+      url: `${SITE_URL}/about`,
+      name: title,
+      description,
+      mainEntity: { "@id": `${SITE_URL}/#business` },
     },
     {
-      "@type": "ListItem",
-      position: 2,
-      name: "About",
-      item: "https://hiphipvideos.com/about",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: `${SITE_URL}/about`,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
     },
   ],
 };
 
+/* =========================================
+   SHARED STYLES
+========================================= */
+
+const container = "mx-auto w-full max-w-[1296px] px-6 py-16 md:py-24";
+const heading =
+  "text-balance text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[46px] lg:text-[60px]";
+const bigHeading =
+  "text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[54px] lg:text-[76px]";
+// The "!" is needed because globals.css sets a colour on every link.
+const buttonWhite =
+  "inline-flex min-h-[54px] items-center rounded-full bg-white px-7 text-base font-semibold text-black! transition-colors hover:bg-neutral-200";
+const buttonOutline =
+  "inline-flex min-h-[54px] items-center rounded-full border border-white/60 px-7 text-base font-semibold transition-colors hover:bg-white/10";
+
+/* =========================================
+   PAGE
+========================================= */
+
 export default function AboutPage() {
   return (
-    <main className="bg-black text-white">
-      {/* ORGANIZATION SCHEMA */}
+    <div className="bg-white text-neutral-950">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationSchema),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      {/* BREADCRUMB SCHEMA */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
+      {/* 1. HERO */}
+      <section className="px-3 pt-1 sm:px-5 md:px-6">
+        <div className="relative isolate flex min-h-[620px] items-end overflow-hidden rounded-[20px] bg-[#0f0e0f] text-white sm:rounded-[28px] md:rounded-[32px] lg:min-h-[680px]">
+          <div className="absolute inset-y-0 right-[-14%] -z-10 w-[114%] md:w-[94%]">
+            <Image
+              src="/about-images/hero.jpg"
+              alt="Close-up of a jewelled ring, a frame from a HipHipVideos product ad"
+              fill
+              preload
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 hidden bg-[linear-gradient(to_right,#0f0e0f_21%,rgba(15,14,15,0.72)_42%,rgba(15,14,15,0)_66%)] md:block"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#0f0e0f_38%,rgba(15,14,15,0.62)_62%,rgba(15,14,15,0)_95%)] md:bg-[linear-gradient(to_top,rgba(15,14,15,0.7),rgba(15,14,15,0)_45%)]"
+          />
 
-      {/* =========================================================
-          HERO
-      ========================================================== */}
-      <section className="relative overflow-hidden py-24 sm:py-28 md:py-36">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#CCFF00]/5 blur-[160px]"
-        />
-
-        <div className="relative mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00] sm:text-sm">
-              About HipHipVideos
-            </p>
-
-            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-              A Creative Video Production Company{" "}
-              <span className="text-[#CCFF00]">Built Around Your Story</span>
+          <div className="flex max-w-[780px] flex-col gap-7 p-6 pb-10 sm:p-10 lg:p-[72px]">
+            <h1 className="text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[54px] lg:text-[72px]">
+              The video creation company that skips the shoot
             </h1>
-
-            <p className="mx-auto mt-7 max-w-3xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
-              HipHipVideos is a video production company in Hyderabad creating
-              commercial, corporate, product, explainer, advertising and branded
-              video content for ambitious brands, startups and businesses.
+            <p className="max-w-[520px] text-[17px] leading-relaxed text-neutral-200 sm:text-lg">
+              HipHipVideos makes product ads, explainers and brand videos with
+              AI, 2D and 3D animation. No camera crew, no locations, no shoot
+              days.
             </p>
-
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-6 text-white/40 sm:text-base">
-              From creative concept and pre-production to filming, editing,
-              motion graphics and final delivery, we help turn ideas into
-              engaging visual experiences.
-            </p>
-
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link
-                href="/quote"
-                className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#CCFF00] to-[#a3ff12] px-7 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(204,255,0,0.3)]"
-              >
-                Get a Free Discovery Call
+            <div className="flex flex-wrap gap-3">
+              <Link href="/quote" className={buttonWhite}>
+                Get a Free Quote
               </Link>
-
-              <Link
-                href="/portfolio"
-                className="inline-flex items-center justify-center rounded-lg border border-white/15 px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-[#CCFF00] hover:text-[#CCFF00]"
-              >
-                View Our Work
+              <Link href="/portfolio" className={buttonOutline}>
+                See Our Work
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          WHO WE ARE
-      ========================================================== */}
+      {/* 2. WHO WE ARE */}
       <section
-        aria-labelledby="who-we-are-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
+        className={`${container} grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20`}
       >
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 lg:grid-cols-2 lg:gap-20 lg:px-12">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              Who We Are
-            </p>
+        <h2 className="text-[22px] font-semibold tracking-tight">Who we are</h2>
+        <div className="flex flex-col gap-8">
+          <p className="text-[26px] font-medium leading-[1.24] tracking-[-0.03em] sm:text-[34px] lg:text-[42px]">
+            HipHipVideos is an AI and animation video creation company based in
+            Hyderabad, India. We help brands, startups and businesses show what
+            they sell and explain how it works.
+          </p>
+          <p className="max-w-[720px] text-lg leading-[1.7] text-neutral-600">
+            Everything is made on screen, by our creative team. We work remotely
+            with clients in India, the United States, the United Kingdom, the
+            UAE and Saudi Arabia, from the first idea to the final file.
+          </p>
+        </div>
+      </section>
 
-            <h2
-              id="who-we-are-heading"
-              className="mt-4 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl"
-            >
-              We Create Videos That Help Brands Communicate Better
+      {/* 3. CREATION, NOT PRODUCTION */}
+      <section className="bg-neutral-100">
+        <div className={container}>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-16">
+            <h2 className={`${heading} max-w-[680px]`}>
+              Video creation, not video production
             </h2>
+            <p className="max-w-[440px] text-lg leading-[1.65] text-neutral-600">
+              A traditional video production company brings cameras to a
+              location. We build your video digitally, so there is nothing to
+              film.
+            </p>
           </div>
-
-          <div className="space-y-5 text-base leading-7 text-white/55 sm:text-lg sm:leading-8">
-            <p>
-              HipHipVideos is a creative video production company based in
-              Hyderabad, Telangana. We work with brands, startups and businesses
-              that want to communicate their ideas through professional visual
-              storytelling.
-            </p>
-
-            <p>
-              Our work covers commercial videos, corporate films, product
-              videos, explainer videos, advertisements, branded content, motion
-              graphics and 3D product animation.
-            </p>
-
-            <p>
-              We believe a good video should do more than look impressive. It
-              should have a clear purpose, communicate the right message and
-              connect with the intended audience.
-            </p>
+          <div className="mt-11 grid gap-5 md:grid-cols-2">
+            <div className="rounded-[28px] bg-neutral-950 p-7 text-white sm:p-10">
+              <h3 className="mb-7 text-[28px] font-semibold tracking-[-0.03em]">
+                What we do
+              </h3>
+              <ul className="text-[17px] sm:text-lg">
+                {weDo.map((item) => (
+                  <li key={item} className="border-t border-neutral-700 py-4">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[28px] bg-white p-7 sm:p-10">
+              <h3 className="mb-7 text-[28px] font-semibold tracking-[-0.03em]">
+                What we don’t do
+              </h3>
+              <ul className="text-[17px] text-neutral-600 sm:text-lg">
+                {weDont.map((item) => (
+                  <li key={item} className="border-t border-neutral-200 py-4">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          WHAT WE DO
-      ========================================================== */}
-      <section
-        aria-labelledby="what-we-do-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="max-w-4xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              What We Do
-            </p>
-
-            <h2
-              id="what-we-do-heading"
-              className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              End-to-End Video Production
-            </h2>
-
-            <p className="mt-5 max-w-3xl text-base leading-7 text-white/50 sm:text-lg">
-              From the initial creative idea to the final delivered video, we
-              can support the complete production process.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-            {capabilities.map((item) => (
-              <article
-                key={item.number}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#CCFF00]/30 hover:bg-white/[0.045] sm:p-8"
-              >
-                <span className="text-sm font-semibold text-[#CCFF00]">
-                  {item.number}
-                </span>
-
-                <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
-
-                <p className="mt-4 text-sm leading-6 text-white/50 sm:text-base">
-                  {item.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          SERVICES
-      ========================================================== */}
-      <section
-        aria-labelledby="services-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              Our Services
-            </p>
-
-            <h2
-              id="services-heading"
-              className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              Video Production Services
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/50 sm:text-lg">
-              Creative and production services for brands, businesses, startups
-              and organizations.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-            {services.map((service) => (
-              <Link
-                key={service.href}
-                href={service.href}
-                className="group rounded-2xl border border-white/10 bg-white/[0.025] p-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#CCFF00]/30 hover:bg-white/[0.045] sm:p-8"
-              >
-                <h3 className="text-xl font-bold transition-colors group-hover:text-[#CCFF00]">
-                  {service.title}
+      {/* 4. BUDGET AND TIME */}
+      <section className="bg-neutral-950 text-white">
+        <div className={container}>
+          <h2 className={bigHeading}>
+            Up to 90% less budget.
+            <br />
+            In as little as 10% of the time.
+          </h2>
+          <div className="mt-12 grid gap-14 md:grid-cols-2 lg:gap-[72px]">
+            {savings.map((item) => (
+              <div key={item.name} className="flex flex-col gap-5">
+                <h3 className="text-2xl font-semibold tracking-tight">
+                  {item.name}
                 </h3>
-
-                <p className="mt-4 text-sm leading-6 text-white/50 sm:text-base">
-                  {service.description}
+                <div>
+                  <p className="mb-2 text-neutral-400">Conventional shoot</p>
+                  <div className="h-11 rounded-xl bg-neutral-700" />
+                </div>
+                <div>
+                  <p className="mb-2">HipHipVideos</p>
+                  <div className="h-11 w-[10%] rounded-xl bg-white" />
+                </div>
+                <p className="mt-2 text-[17px] leading-[1.65] text-neutral-400">
+                  {item.text}
                 </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-12 text-sm leading-relaxed text-neutral-400">
+            Compared with a conventional live-action shoot for a similar video.
+            Actual savings depend on length, style and complexity.
+          </p>
+        </div>
+      </section>
 
-                <span className="mt-6 inline-block text-sm font-semibold text-white/40 transition-colors group-hover:text-[#CCFF00]">
-                  Explore Service →
-                </span>
+      {/* 5. HOW WE CREATE */}
+      <section className={container}>
+        <h2 className={`${heading} max-w-[760px]`}>
+          Five ways we bring an idea to screen
+        </h2>
+        <div className="mt-11 grid gap-5 md:grid-cols-6">
+          <article className="relative isolate flex min-h-[340px] items-end overflow-hidden rounded-[28px] bg-neutral-950 text-white md:col-span-3">
+            <Image
+              src="/about-images/ai-visuals.jpg"
+              alt="Realistic portrait of a man wearing headphones"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="-z-10 object-cover object-[60%_30%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 to-transparent to-65%"
+            />
+            <div className="p-7 sm:p-8">
+              <h3 className="text-[26px] font-semibold tracking-[-0.03em]">
+                AI video and visuals
+              </h3>
+              <p className="mt-2 leading-relaxed text-neutral-200">
+                Realistic people, places and products, directed shot by shot.
+              </p>
+            </div>
+          </article>
+
+          <article className="relative isolate flex min-h-[340px] items-end overflow-hidden rounded-[28px] bg-neutral-950 text-white md:col-span-3">
+            <Image
+              src="/about-images/animation-3d.jpg"
+              alt="Animated astronaut walking across a desert planet"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="-z-10 object-cover object-[20%_50%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 to-transparent to-65%"
+            />
+            <div className="p-7 sm:p-8">
+              <h3 className="text-[26px] font-semibold tracking-[-0.03em]">
+                3D animation
+              </h3>
+              <p className="mt-2 leading-relaxed text-neutral-200">
+                Products and worlds seen from any angle, inside and out.
+              </p>
+            </div>
+          </article>
+
+          <article className="flex flex-col justify-between gap-8 rounded-[28px] bg-neutral-100 p-7 sm:p-8 md:col-span-2">
+            <svg viewBox="0 0 320 160" aria-hidden="true" className="w-full">
+              <path
+                d="M10 140C60 10 110 10 150 140C175 65 210 65 235 140C250 100 272 100 288 140"
+                fill="none"
+                stroke="#a3a3a3"
+                strokeWidth="2"
+                strokeDasharray="4 7"
+              />
+              <path d="M0 152H320" stroke="#0a0a0a" strokeWidth="2" />
+              <circle cx="80" cy="44" r="18" fill="#d4d4d4" />
+              <circle cx="192" cy="86" r="18" fill="#8a8a8a" />
+              <circle cx="290" cy="133" r="18" fill="#0a0a0a" />
+            </svg>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">
+                2D animation
+              </h3>
+              <p className="mt-2 leading-relaxed text-neutral-600">
+                Characters and scenes that make a complex idea simple.
+              </p>
+            </div>
+          </article>
+
+          <article className="flex flex-col justify-between gap-8 rounded-[28px] bg-neutral-950 p-7 text-white sm:p-8 md:col-span-2">
+            <svg viewBox="0 0 320 160" aria-hidden="true" className="w-full">
+              <rect x="0" y="96" width="40" height="64" rx="8" fill="#404040" />
+              <rect x="56" y="64" width="40" height="96" rx="8" fill="#666" />
+              <rect x="112" y="80" width="40" height="80" rx="8" fill="#404040" />
+              <rect x="168" y="36" width="40" height="124" rx="8" fill="#a3a3a3" />
+              <rect x="224" y="52" width="40" height="108" rx="8" fill="#666" />
+              <rect x="280" y="4" width="40" height="156" rx="8" fill="#fff" />
+            </svg>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">
+                Motion graphics
+              </h3>
+              <p className="mt-2 leading-relaxed text-neutral-400">
+                Text, data and app screens that move with a purpose.
+              </p>
+            </div>
+          </article>
+
+          <article className="flex flex-col justify-between gap-8 rounded-[28px] bg-neutral-100 p-7 sm:p-8 md:col-span-2">
+            <svg viewBox="0 0 320 160" aria-hidden="true" className="w-full">
+              <rect x="1" y="1" width="318" height="158" rx="14" fill="#d9d9d9" />
+              <path
+                d="M1 128L90 74L150 112L214 52L319 124V145A14 14 0 0 1 305 159H15A14 14 0 0 1 1 145Z"
+                fill="#8a8a8a"
+              />
+              <path
+                d="M178 44V24H198M230 24H250V44M250 76V96H230M198 96H178V76M214 50V70M204 60H224"
+                fill="none"
+                stroke="#0a0a0a"
+                strokeWidth="3"
+              />
+            </svg>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">
+                Effects on real footage
+              </h3>
+              <p className="mt-2 leading-relaxed text-neutral-600">
+                Send us clips you already have. We add the graphics and effects.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 6. WHAT WE CREATE */}
+      <section className="bg-neutral-950 text-white">
+        <div className={container}>
+          <h2 className={heading}>What we create</h2>
+          <ul className="mt-11 border-b border-neutral-700">
+            {services.map((service, index) => (
+              <li key={service.name} className="border-t border-neutral-700">
+                <Link
+                  href={service.href}
+                  className="grid grid-cols-[28px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 px-1 py-5 transition-colors hover:bg-white/5 md:grid-cols-[56px_minmax(0,5fr)_minmax(0,6fr)_24px] md:gap-x-6 md:px-3"
+                >
+                  <span className="text-neutral-400">{index + 1}</span>
+                  <h3 className="text-2xl font-semibold tracking-[-0.03em] lg:text-[34px] lg:leading-tight">
+                    {service.name}
+                  </h3>
+                  <p className="col-start-2 text-[17px] leading-relaxed text-neutral-400 md:col-start-auto">
+                    {service.text}
+                  </p>
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="hidden h-6 w-6 md:block"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. PROCESS */}
+      <section className={container}>
+        <h2 className={`${heading} max-w-[760px]`}>
+          From brief to finished video in six steps
+        </h2>
+        <ol className="mt-11 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.name} className="border-t-2 border-neutral-950 pt-5">
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">
+                <span className="mr-3 text-neutral-500">{index + 1}</span>
+                {step.name}
+              </h3>
+              <p className="mt-2.5 text-[17px] leading-[1.65] text-neutral-600">
+                {step.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 8. SELECTED WORK */}
+      <section className="px-3 sm:px-5 md:px-6">
+        <div className="rounded-[20px] bg-neutral-100 px-5 py-10 sm:rounded-[28px] sm:p-10 md:rounded-[32px] lg:p-[72px]">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className={heading}>Selected work</h2>
+            <Link
+              href="/portfolio"
+              className="inline-flex min-h-[50px] items-center rounded-full border border-neutral-950 px-6 font-semibold transition-colors hover:bg-neutral-200"
+            >
+              View Full Portfolio
+            </Link>
+          </div>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-5">
+            {work.map((item) => (
+              <Link key={item.name} href="/portfolio" className="group">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-neutral-950">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 90vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-white"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#0a0a0a">
+                      <path d="M7 4.5v15l12-7.5z" />
+                    </svg>
+                  </span>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold tracking-tight">
+                  {item.name}
+                </h3>
+                <p className="text-neutral-600">{item.kind}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================================
-          INDUSTRIES
-      ========================================================== */}
-      <section
-        aria-labelledby="industries-heading"
-        className="border-t border-white/10 py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-[1200px] px-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            Industries
-          </p>
-
-          <h2
-            id="industries-heading"
-            className="mt-4 text-3xl font-bold sm:text-4xl"
-          >
-            Video Content for Different Industries
+      {/* 9. LOCATIONS */}
+      <section className={container}>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-16">
+          <h2 className={`${heading} max-w-[800px]`}>
+            Made in Hyderabad, with local contacts in four markets
           </h2>
-
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-white/50 sm:text-lg">
-            We create visual content for different business models, industries
-            and communication goals.
+          <p className="max-w-[440px] text-lg leading-[1.65] text-neutral-600">
+            Tell us where you are and we’ll put you in touch with the right
+            person. Every video is created by our team in Hyderabad and
+            delivered online.
           </p>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {industries.map((industry) => (
-              <span
-                key={industry}
-                className="rounded-full border border-white/10 bg-white/[0.025] px-5 py-2.5 text-sm text-white/60 transition hover:border-[#CCFF00]/30 hover:text-[#CCFF00]"
-              >
-                {industry}
-              </span>
-            ))}
-          </div>
         </div>
-      </section>
-
-      {/* =========================================================
-          VALUES
-      ========================================================== */}
-      <section
-        aria-labelledby="values-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-                Our Approach
+        <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {places.map((place) => (
+            <div
+              key={place.name}
+              className="flex flex-col gap-3.5 rounded-3xl border border-neutral-300 p-7"
+            >
+              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em]">
+                {place.name}
+              </h3>
+              <p className="leading-relaxed">{place.cities}</p>
+              <p className="flex-1 leading-relaxed text-neutral-600">
+                {place.sectors}
               </p>
-
-              <h2
-                id="values-heading"
-                className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl"
-              >
-                Creative Thinking With a Business Purpose
-              </h2>
-
-              <p className="mt-6 max-w-xl text-base leading-7 text-white/50 sm:text-lg sm:leading-8">
-                We combine creative storytelling with a practical understanding
-                of what your video needs to communicate and where it will be
-                used.
-              </p>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              {values.map((item) => (
-                <article
-                  key={item.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 sm:p-7"
+              {place.phone && (
+                <a
+                  href={`tel:${place.phone.replace(/[^+\d]/g, "")}`}
+                  className="border-t border-neutral-200 pt-3.5 font-semibold"
                 >
-                  <h3 className="text-lg font-bold">{item.title}</h3>
-
-                  <p className="mt-3 text-sm leading-6 text-white/50">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
+                  {place.phone}
+                </a>
+              )}
             </div>
-          </div>
+          ))}
         </div>
-      </section>
-
-      {/* =========================================================
-          HYDERABAD
-      ========================================================== */}
-      <section
-        aria-labelledby="location-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-28"
-      >
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            Hyderabad, Telangana
-          </p>
-
-          <h2
-            id="location-heading"
-            className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl"
-          >
-            A Video Production Company Based in Hyderabad
-          </h2>
-
-          <p className="mt-6 text-base leading-7 text-white/50 sm:text-lg sm:leading-8">
-            HipHipVideos is based in Hyderabad and works with brands and
-            businesses across India. Our location gives us access to a growing
-            creative, technology and business ecosystem while allowing us to
-            work with clients across different industries.
-          </p>
-
-          <address className="mt-6 not-italic text-sm leading-6 text-white/35 sm:text-base">
-            Sattva Magnus Commercial Building,
-            <br />
-            Shaikpet, Jubilee Hills,
-            <br />
+        <div className="mt-5 flex flex-col gap-4 rounded-3xl bg-neutral-950 p-7 text-white lg:flex-row lg:items-center lg:gap-12 lg:px-8">
+          <h3 className="text-2xl font-semibold tracking-[-0.03em]">
+            India (head office)
+          </h3>
+          <p className="flex-1 leading-relaxed text-neutral-300">
+            Sattva Magnus Commercial Building, Shaikpet, Jubilee Hills,
             Hyderabad, Telangana 500008
-          </address>
-
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="tel:+916301022795"
-              className="text-sm font-semibold text-white transition-colors hover:text-[#CCFF00]"
-            >
-              +91 63021 11807
-            </a>
-
-            <span className="hidden text-white/20 sm:block">•</span>
-
-            <a
-              href="mailto:info@hiphipvideos.com"
-              className="text-sm font-semibold text-white transition-colors hover:text-[#CCFF00]"
-            >
-              info@hiphipvideos.com
-            </a>
-          </div>
+          </p>
+          <a href={`tel:+${phone.number}`} className="text-lg font-semibold">
+            {phone.label}
+          </a>
         </div>
       </section>
 
-      {/* =========================================================
-          FAQ
-      ========================================================== */}
-      <section
-        aria-labelledby="faq-heading"
-        className="border-t border-white/10 py-20 sm:py-24 md:py-32"
-      >
-        <div className="mx-auto max-w-[1000px] px-6">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-              About HipHipVideos FAQ
-            </p>
-
-            <h2
-              id="faq-heading"
-              className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl"
-            >
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="mt-12 space-y-4">
-            {faqs.map((faq) => (
+      {/* 10. FAQ */}
+      <section className="bg-neutral-100">
+        <div
+          className={`${container} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}
+        >
+          <h2 className={heading}>Questions people ask us</h2>
+          <div className="border-b border-neutral-300">
+            {faqs.map((faq, index) => (
               <details
                 key={faq.question}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-6"
+                open={index === 0}
+                className="group border-t border-neutral-300"
               >
-                <summary className="cursor-pointer list-none pr-6 text-base font-semibold sm:text-lg">
+                <summary className="flex min-h-[76px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold tracking-tight focus-visible:outline-neutral-950 sm:text-xl [&::-webkit-details-marker]:hidden">
                   {faq.question}
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-6 w-6 shrink-0 transition-transform group-open:rotate-45"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
                 </summary>
-
-                <p className="mt-4 text-sm leading-6 text-white/50 sm:text-base">
+                <p className="pb-7 pr-6 text-[17px] leading-[1.7] text-neutral-600 sm:pr-12">
                   {faq.answer}
                 </p>
               </details>
@@ -588,32 +721,44 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* =========================================================
-          CTA
-      ========================================================== */}
-      <section className="border-t border-white/10 py-20 sm:py-24 md:py-32">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#CCFF00]">
-            Work With Us
-          </p>
-
-          <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">
-            Have a Video Project in Mind?
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/50 sm:text-lg">
-            Tell us about your brand, product, campaign or business objective
-            and let's explore how video can help communicate your story.
-          </p>
-
-          <Link
-            href="/quote"
-            className="mt-8 inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#CCFF00] to-[#a3ff12] px-8 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(204,255,0,0.3)] sm:text-base"
-          >
-            Start Your Video Project
-          </Link>
+      {/* 11. START YOUR PROJECT */}
+      <section className="px-3 py-6 sm:px-5 md:px-6">
+        <div className="relative isolate flex min-h-[440px] items-center justify-center overflow-hidden rounded-[20px] bg-neutral-950 text-center text-white sm:rounded-[28px] md:rounded-[32px]">
+          <Image
+            src="/about-images/weave.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover grayscale"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70" />
+          <div className="flex flex-col items-center gap-7 px-6 py-16">
+            <h2 className={`${bigHeading} max-w-[820px]`}>
+              Tell us your idea. We’ll create the video.
+            </h2>
+            <p className="max-w-[560px] text-lg leading-[1.65] text-neutral-200">
+              Share your product, goal and deadline. We’ll reply with a creative
+              approach and a quote.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/quote" className={buttonWhite}>
+                Get a Free Quote
+              </Link>
+              <a
+                href={`https://wa.me/${phone.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonOutline}
+              >
+                WhatsApp Us
+              </a>
+              <a href={`tel:+${phone.number}`} className={buttonOutline}>
+                Call {phone.label}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
