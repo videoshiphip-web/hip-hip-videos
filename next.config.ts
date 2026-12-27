@@ -3,6 +3,27 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Addresses that were linked on the site but never existed.
+      { source: "/contact", destination: "/quote", permanent: true },
+      { source: "/work", destination: "/portfolio", permanent: true },
+      { source: "/services/commercial-video-creation", destination: "/services/commercial-video-production", permanent: true },
+      { source: "/services/business-video-creation", destination: "/services/corporate-video-production", permanent: true },
+      { source: "/services/product-video-creation", destination: "/services/product-video-production", permanent: true },
+      { source: "/services/explainer-video-creation", destination: "/services/explainer-videos", permanent: true },
+      { source: "/services/motion-graphics-animation", destination: "/services/motion-graphics", permanent: true },
+      // Industry pages that have been combined with another page.
+      { source: "/industries/apps-saas", destination: "/services/saas-video-production", permanent: true },
+      { source: "/industries/real-estate", destination: "/services/real-estate-video-production", permanent: true },
+      { source: "/industries/corporate", destination: "/services/corporate-video-production", permanent: true },
+      { source: "/industries/consumer-products", destination: "/industries/d2c-brands", permanent: true },
+      { source: "/industries/automotive", destination: "/industries", permanent: false },
+      // Old case study addresses open the main Case Studies page.
+      {
+        source:
+          "/case-studies/:slug(technology-saas-video-production|real-estate-video-production|product-video-production|corporate-video-production|healthcare-video-production|education-video-production|calendly|owlet|slurrp-farm)",
+        destination: "/case-studies",
+        permanent: false,
+      },
       // Old city pages now open their country page. Hyderabad keeps its own.
       {
         source:

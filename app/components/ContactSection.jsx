@@ -116,11 +116,11 @@ export default function ConnectQuoteSection() {
             {/* CONTACT DETAILS */}
             <div className="mt-8 space-y-4 border-t border-white/10 pt-6">
               <a
-                href="tel:+916302111807"
+                href="tel:+916301022795"
                 aria-label="Call Hip Hip Videos"
                 className="block text-sm text-white/55 transition-colors duration-300 hover:text-white sm:text-base"
               >
-                +91 63021 11807
+                +91 63010 22795
               </a>
 
               <a

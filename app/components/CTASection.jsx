@@ -82,14 +82,14 @@ export default function CTASection() {
               <span className="hidden sm:block">•</span>
 
               <a
-                href="tel:+916302111807"
+                href="tel:+916301022795"
                 className="transition-colors hover:text-black"
                 style={{
                   color: "rgba(0,0,0,0.45)",
                   WebkitTextFillColor: "rgba(0,0,0,0.45)",
                 }}
               >
-                +91 63021 11807
+                +91 63010 22795
               </a>
 
               <span className="hidden sm:block">•</span>

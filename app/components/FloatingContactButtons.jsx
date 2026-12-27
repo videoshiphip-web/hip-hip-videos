@@ -7,7 +7,7 @@ import { trackEvent } from "@/app/lib/analytics";
 export default function FloatingContactButtons() {
   const [isIndia, setIsIndia] = useState(null);
 
-  const phoneNumber = "916302111807";
+  const phoneNumber = "916301022795";
 
   const whatsappMessage = encodeURIComponent(
     "Hello Hip Hip Videos, I am interested in your video creation services. I need a video for my product or business and would like to discuss my project.",
@@ -141,7 +141,7 @@ export default function FloatingContactButtons() {
         <>
           {/* INTERNATIONAL - GENERIC CHAT BUTTON */}
           <motion.a
-            href="/contact"
+            href="/quote"
             aria-label="Chat with Hip Hip Videos"
             onClick={handleChatClick}
             whileHover={{ scale: 1.08, y: -3 }}
@@ -164,7 +164,7 @@ export default function FloatingContactButtons() {
 
           {/* INTERNATIONAL - BOOK A MEETING BUTTON */}
           <motion.a
-            href="/contact"
+            href="/quote"
             aria-label="Book a meeting"
             onClick={handleMeetingClick}
             whileHover={{ scale: 1.05, y: -3 }}

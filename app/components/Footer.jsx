@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { industryLinks as industries } from "../industries/links";
 
 /* =========================================
    VIDEO CREATION SERVICES
@@ -11,27 +12,27 @@ import { motion } from "framer-motion";
 const services = [
   {
     name: "Commercial Video Creation",
-    href: "/services/commercial-video-creation",
+    href: "/services/commercial-video-production",
   },
   {
     name: "Business Video Creation",
-    href: "/services/business-video-creation",
+    href: "/services/corporate-video-production",
   },
   {
     name: "Product Video Creation",
-    href: "/services/product-video-creation",
+    href: "/services/product-video-production",
   },
   {
     name: "Explainer Video Creation",
-    href: "/services/explainer-video-creation",
+    href: "/services/explainer-videos",
   },
   {
     name: "AI Video Creation",
-    href: "/services/ai-video-creation",
+    href: "/services",
   },
   {
     name: "Motion Graphics & Animation",
-    href: "/services/motion-graphics-animation",
+    href: "/services/motion-graphics",
   },
 ];
 
@@ -53,40 +54,6 @@ const socialLinks = [
   },
 ];
 
-/* =========================================
-   INDUSTRIES
-========================================= */
-
-const industries = [
-  {
-    name: "Apps & SaaS",
-    href: "/industries/apps-saas",
-  },
-  {
-    name: "D2C & Ecommerce Brands",
-    href: "/industries/d2c-brands",
-  },
-  {
-    name: "Fashion & Lifestyle",
-    href: "/industries/fashion",
-  },
-  {
-    name: "Real Estate",
-    href: "/industries/real-estate",
-  },
-  {
-    name: "Corporate & Business",
-    href: "/industries/corporate",
-  },
-  {
-    name: "Electronics & Gadgets",
-    href: "/industries/electronics-gadgets",
-  },
-  {
-    name: "Industrial & Manufacturing",
-    href: "/industries/industrial-manufacturing",
-  },
-];
 
 /* =========================================
    FOOTER LINK STYLE
@@ -175,7 +142,7 @@ export default function Footer() {
             {/* CONTACT */}
             <div className="mt-6 space-y-3">
               <a
-                href="tel:+916302111807"
+                href="tel:+916301022795"
                 aria-label="Call HipHipVideos"
                 className="block text-sm text-white/50 transition-colors hover:text-white"
                 style={{
@@ -183,7 +150,7 @@ export default function Footer() {
                   WebkitTextFillColor: "rgba(255,255,255,0.5)",
                 }}
               >
-                +91 63021 11807
+                +91 63010 22795
               </a>
 
               <a
@@ -363,7 +330,7 @@ export default function Footer() {
             </Link>
 
             <Link
-              href="/terms"
+              href="/Terms"
               className="transition-colors duration-300 hover:text-white"
             >
               Terms & Conditions

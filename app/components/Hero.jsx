@@ -167,7 +167,7 @@ export default function Hero() {
 
               {/* SECONDARY CTA */}
               <motion.a
-                href="/work"
+                href="/portfolio"
                 whileHover={{ x: 5 }}
                 whileTap={{ scale: 0.97 }}
                 className="relative z-20 inline-flex items-center gap-2 text-[14px] font-semibold text-white sm:text-[16px]"
@@ -191,11 +191,11 @@ export default function Hero() {
               <span className="hidden text-white/35 sm:inline">•</span>
 
               <a
-                href="tel:+916302111807"
+                href="tel:+916301022795"
                 className="transition-colors hover:text-white"
                 aria-label="Call Hip Hip Videos"
               >
-                +91 63021 11807
+                +91 63010 22795
               </a>
 
               <span className="hidden text-white/35 sm:inline">•</span>

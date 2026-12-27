@@ -1,221 +1,204 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies } from "../data";
+import { breadcrumbs, SITE_URL, StructuredData } from "../../locations/parts";
+import { caseStudies, getCaseStudy } from "../data";
+import FilmPlayer from "../FilmPlayer";
+import { lineButton, QuotePanel, wide } from "../parts";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudies.map((item) => ({
-    slug: item.slug,
-  }));
+  return caseStudies.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
-  const item = caseStudies.find((study) => study.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) return {};
 
-  if (!item) {
-    return {
-      title: "Case Study Not Found | HipHipVideos",
-    };
-  }
+  const url = `${SITE_URL}/case-studies/${study.slug}`;
 
   return {
-    title: `${item.title} | Video Production Case Study | HipHipVideos`,
-    description: item.description,
-    alternates: {
-      canonical: `https://hiphipvideos.com/case-studies/${item.slug}`,
-    },
+    title: study.seoTitle,
+    description: study.seoDescription,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${item.title} | HipHipVideos`,
-      description: item.description,
-      url: `https://hiphipvideos.com/case-studies/${item.slug}`,
+      title: study.seoTitle,
+      description: study.seoDescription,
+      url,
       siteName: "HipHipVideos",
       type: "article",
+      images: [`${SITE_URL}${study.cover}`],
     },
   };
 }
 
-export default function CaseStudyDetailPage({ params }) {
-  const item = caseStudies.find((study) => study.slug === params.slug);
+const smallHeading =
+  "text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] lg:text-[48px]";
 
-  if (!item) {
-    notFound();
-  }
+export default async function CaseStudyPage({ params }) {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) notFound();
+
+  const next =
+    caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
+  const facts = [
+    ["Brand", study.brand],
+    ["Industry", study.industry],
+    ["Service", study.service],
+    ["Length", study.length],
+  ];
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080808] text-white">
-      {/* HERO */}
-      <section className="relative px-6 pb-24 pt-32 md:px-12 md:pt-44">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(204,255,0,0.13),transparent_50%)]" />
+    <div className="-mt-10 bg-neutral-950 pt-3 text-white">
+      <StructuredData
+        data={[
+          breadcrumbs([
+            ["Home", "/"],
+            ["Case Studies", "/case-studies"],
+            [study.brand, `/case-studies/${study.slug}`],
+          ]),
+        ]}
+      />
 
-        <div className="relative mx-auto max-w-7xl">
-          <Link
-            href="/case-studies"
-            className="mb-12 inline-flex text-sm text-white/50 transition hover:text-[#CCFF00]"
-          >
-            ← Back to Case Studies
-          </Link>
-
-          <p className="mb-6 text-sm font-bold uppercase tracking-[0.25em] text-[#CCFF00]">
-            {item.category}
-          </p>
-
-          <h1 className="max-w-5xl text-5xl font-black leading-tight md:text-7xl">
-            {item.title}
+      <section className={`${wide} pb-10 pt-8 md:pb-16 md:pt-14`}>
+        <Link
+          href="/case-studies"
+          className="inline-flex min-h-[44px] items-center text-neutral-400! underline-offset-4 hover:underline"
+        >
+          All case studies
+        </Link>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-16 gap-y-7 md:mt-12 lg:flex-nowrap">
+          <h1 className="max-w-[860px] text-balance text-[42px] font-semibold leading-[1.02] tracking-[-0.05em] sm:text-[60px] lg:text-[84px]">
+            {study.pageTitle}
           </h1>
-
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-white/60">
-            {item.subtitle}
+          <p className="max-w-[400px] text-lg leading-[1.65] text-neutral-400 lg:w-[360px] lg:shrink-0">
+            {study.intro}
           </p>
+        </div>
+      </section>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            {item.services.map((service) => (
-              <span
-                key={service}
-                className="rounded-full border border-white/15 px-5 py-3 text-sm text-white/70"
-              >
-                {service}
-              </span>
+      <section aria-label="Watch the film" className="px-3 sm:px-5 md:px-6">
+        <FilmPlayer
+          film={study.film}
+          poster={study.poster}
+          alt={study.posterAlt}
+          brand={study.brand}
+        />
+      </section>
+
+      <section className={`${wide} pt-10 md:pt-14`}>
+        <dl className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-neutral-400">{label}</dt>
+              <dd className="mt-1 text-lg font-semibold sm:text-xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section
+        className={`${wide} grid gap-12 py-20 md:grid-cols-2 md:py-[120px] lg:gap-24`}
+      >
+        <div>
+          <h2 className={smallHeading}>The goal</h2>
+          <p className="mt-5 text-lg leading-[1.65] text-neutral-300">
+            {study.goal}
+          </p>
+        </div>
+        <div>
+          <h2 className={smallHeading}>The idea</h2>
+          <p className="mt-5 text-lg leading-[1.65] text-neutral-300">
+            {study.idea}
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 text-neutral-950 md:py-28">
+        <div className={wide}>
+          <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+            <h2 className="text-balance text-[36px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[46px] lg:text-[64px]">
+              The film, scene by scene
+            </h2>
+            <p className="max-w-[400px] text-lg leading-[1.6] text-neutral-600">
+              These are frames from the finished video, in the order you see
+              them.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-12">
+            {study.scenes.map((scene, index) => (
+              <figure key={scene.time}>
+                <div className="relative aspect-video overflow-hidden rounded-[20px] bg-neutral-200">
+                  <Image
+                    src={`/case-study-media/${study.slug}-${index + 1}.jpg`}
+                    alt={scene.alt}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-4 flex gap-4 text-lg leading-normal">
+                  <span className="w-11 shrink-0 tabular-nums text-neutral-500">
+                    {scene.time}
+                  </span>
+                  <span className="font-medium">{scene.text}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* PROJECT INTRO */}
-      <section className="px-6 py-16 md:px-12 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
+      <section
+        className={`${wide} grid gap-12 py-20 md:py-[120px] lg:grid-cols-2 lg:gap-16`}
+      >
+        <h2 className="text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-[46px] lg:text-[60px]">
+          How it was created
+        </h2>
+        <div className="divide-y divide-neutral-700">
+          {study.created.map((point) => (
+            <div key={point.title} className="py-8 first:pt-0 last:pb-0">
+              <h3 className="text-2xl font-semibold tracking-tight">
+                {point.title}
+              </h3>
+              <p className="mt-2.5 text-lg leading-[1.65] text-neutral-300">
+                {point.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${wide} pb-20 md:pb-[104px]`}>
+        <Link
+          href={`/case-studies/${next.slug}`}
+          className="group grid items-center gap-10 md:grid-cols-2 lg:gap-16"
+        >
           <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#CCFF00]">
-              Project Overview
+            <p className="text-[17px] text-neutral-400">
+              Next case study: {next.brand}
             </p>
-
-            <h2 className="text-4xl font-black md:text-5xl">
-              The Story Behind the Project
+            <h2 className="mt-4 text-balance text-[32px] font-semibold leading-[1.06] tracking-[-0.04em] lg:text-[52px]">
+              {next.headline}
             </h2>
+            <span className={`mt-7 ${lineButton}`}>View case study</span>
           </div>
-
-          <p className="text-base leading-8 text-white/60">
-            {item.description}
-          </p>
-        </div>
-      </section>
-
-      {/* CHALLENGE */}
-      <section className="bg-[#111] px-6 py-20 md:px-12">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#CCFF00]">
-              01 / The Challenge
-            </p>
-
-            <h2 className="text-4xl font-black md:text-5xl">
-              Understanding the Challenge
-            </h2>
+          <div className="relative aspect-video overflow-hidden rounded-[20px] bg-neutral-900 sm:rounded-[28px]">
+            <Image
+              src={next.cover}
+              alt={next.coverAlt}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
-
-          <p className="self-center text-lg leading-8 text-white/60">
-            {item.challenge}
-          </p>
-        </div>
+        </Link>
       </section>
 
-      {/* SOLUTION */}
-      <section className="px-6 py-20 md:px-12 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#CCFF00]">
-              02 / Our Solution
-            </p>
-
-            <h2 className="text-4xl font-black md:text-5xl">
-              A Creative Approach
-            </h2>
-          </div>
-
-          <p className="self-center text-lg leading-8 text-white/60">
-            {item.solution}
-          </p>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-[#CCFF00] px-6 py-20 text-black md:px-12 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-sm font-black uppercase tracking-widest">
-            03 / Creative Capabilities
-          </p>
-
-          <h2 className="text-4xl font-black md:text-6xl">
-            Video Production Services
-          </h2>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {item.services.map((service, index) => (
-              <div
-                key={service}
-                className="rounded-2xl border border-black/15 bg-white/30 p-7"
-              >
-                <span className="text-sm font-bold opacity-50">
-                  0{index + 1}
-                </span>
-
-                <h3 className="mt-5 text-2xl font-black">{service}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BENEFITS */}
-      <section className="px-6 py-20 md:px-12 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest text-[#CCFF00]">
-            04 / Business Value
-          </p>
-
-          <h2 className="text-4xl font-black md:text-6xl">
-            What This Video Approach Supports
-          </h2>
-
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {item.benefits.map((benefit, index) => (
-              <div
-                key={benefit}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-7"
-              >
-                <span className="text-3xl font-black text-[#CCFF00]">
-                  0{index + 1}
-                </span>
-
-                <p className="mt-6 text-lg font-semibold">{benefit}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-6 pb-24 md:px-12">
-        <div className="mx-auto max-w-7xl rounded-[2rem] bg-[#151515] px-8 py-16 text-center md:py-24">
-          <p className="mb-5 text-sm font-bold uppercase tracking-widest text-[#CCFF00]">
-            Let's Work Together
-          </p>
-
-          <h2 className="mx-auto max-w-4xl text-4xl font-black md:text-6xl">
-            Have a Similar Project in Mind?
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-xl leading-8 text-white/55">
-            Tell us about your business and video requirements. Let's discuss a
-            creative solution for your brand.
-          </p>
-
-          <Link
-            href="/quote"
-            className="mt-9 inline-flex rounded-full bg-[#CCFF00] px-9 py-4 font-bold text-black transition hover:bg-white"
-          >
-            Get a Project Quote ↗
-          </Link>
-        </div>
-      </section>
-    </main>
+      <QuotePanel title="Want a film like this?" />
+    </div>
   );
 }

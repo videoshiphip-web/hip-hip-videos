@@ -157,7 +157,7 @@ export default function HyderabadSection() {
                 className="mt-2 block text-base font-semibold text-white transition-colors hover:text-[#CCFF00]"
                 aria-label="Call HipHipVideos"
               >
-                +91 63021 11807
+                +91 63010 22795
               </a>
             </div>
 

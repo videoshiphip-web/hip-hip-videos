@@ -8,14 +8,14 @@ const services = [
     title: "Commercial Video Creation",
     description:
       "Creative advertising videos designed to showcase brands, communicate marketing messages and capture audience attention through powerful visual storytelling.",
-    href: "/services/commercial-video-creation",
+    href: "/services/commercial-video-production",
     image: "commercial-video-creation.jpg",
   },
   {
     title: "Business Video Creation",
     description:
       "Company profile videos, brand stories and corporate communication content that showcase your business identity, services and vision.",
-    href: "/services/business-video-creation",
+    href: "/services/corporate-video-production",
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
   },
@@ -23,14 +23,14 @@ const services = [
     title: "Product Video Creation",
     description:
       "Creative product videos combining cinematic visuals, motion graphics and storytelling to highlight features, benefits and value.",
-    href: "/services/product-video-creation",
+    href: "/services/product-video-production",
     image: "/product-video-creation.jpg",
   },
   {
     title: "Explainer Video Creation",
     description:
       "Engaging videos that simplify apps, SaaS platforms, technology, services and complex business ideas through visual storytelling.",
-    href: "/services/explainer-video-creation",
+    href: "/services/explainer-videos",
     image:
       "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
   },

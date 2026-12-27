@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { industryLinks as industries } from "../industries/links";
 import { locationLinks } from "../locations/data";
 
 const services = [
@@ -34,23 +35,6 @@ const services = [
   { name: "SaaS Video Production", href: "/services/saas-video-production" },
   { name: "3D Product Animation", href: "/services/3d-product-animation" },
   { name: "Motion Graphics", href: "/services/motion-graphics" },
-];
-
-const industries = [
-  { name: "Apps & SaaS", href: "/industries/apps-saas" },
-  { name: "D2C Brands", href: "/industries/d2c-brands" },
-  { name: "Real Estate", href: "/industries/real-estate" },
-  { name: "Fashion", href: "/industries/fashion" },
-  { name: "Electronics & Gadgets", href: "/industries/electronics-gadgets" },
-  {
-    name: "Industrial & Manufacturing",
-    href: "/industries/industrial-manufacturing",
-  },
-  { name: "Corporate", href: "/industries/corporate" },
-  { name: "Healthcare", href: "/industries/healthcare" },
-  { name: "Education & EdTech", href: "/industries/education-edtech" },
-  { name: "Automotive", href: "/industries/automotive" },
-  { name: "Consumer Products", href: "/industries/consumer-products" },
 ];
 
 export default function Navbar() {

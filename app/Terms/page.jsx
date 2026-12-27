@@ -285,7 +285,7 @@ export default function Terms() {
                     href="tel:+916301022795"
                     className="transition-colors hover:text-[#CCFF00]"
                   >
-                    +91 63021 11807
+                    +91 63010 22795
                   </a>
                 </p>
 

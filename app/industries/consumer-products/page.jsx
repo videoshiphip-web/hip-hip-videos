@@ -200,7 +200,7 @@ const schema = {
   name: "HipHipVideos",
   description: "Consumer product video production company in Hyderabad.",
   url: "https://hiphipvideos.com/industries/consumer-products",
-  telephone: "+91 63021 11807",
+  telephone: "+91 63010 22795",
   email: "info@hiphipvideos.com",
   address: {
     "@type": "PostalAddress",

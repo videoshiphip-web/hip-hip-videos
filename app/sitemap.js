@@ -1,3 +1,5 @@
+import { caseStudies } from "./case-studies/data";
+import { industryPages } from "./industries/data";
 import { locationLinks } from "./locations/data";
 
 const baseUrl = "https://hiphipvideos.com";
@@ -10,7 +12,6 @@ export default function sitemap() {
     "",
     "/about",
     "/process",
-    "/contact",
     "/quote",
     "/portfolio",
     "/case-studies",
@@ -47,19 +48,7 @@ export default function sitemap() {
   }));
 
   // Industries
-  const industries = [
-    "apps-saas",
-    "d2c-brands",
-    "real-estate",
-    "fashion",
-    "electronics-gadgets",
-    "industrial-manufacturing",
-    "corporate",
-    "healthcare",
-    "education-edtech",
-    "automotive",
-    "consumer-products",
-  ].map((slug) => ({
+  const industries = industryPages.map(({ slug }) => ({
     url: `${baseUrl}/industries/${slug}`,
     lastModified: now,
     changeFrequency: "monthly",
@@ -67,21 +56,6 @@ export default function sitemap() {
   }));
 
   // Blog pages
-  const blogSlugs = [
-    "video-production-process",
-    "how-to-choose-video-production-company-hyderabad",
-    "how-much-does-video-production-cost-in-hyderabad",
-    "commercial-video-production-guide",
-    "product-video-production-guide",
-    "explainer-video-guide",
-    "corporate-video-production-guide",
-    "3d-product-animation-guide",
-    "motion-graphics-guide",
-    "video-marketing-for-business",
-    "video-marketing-for-startups",
-    "product-launch-video-guide",
-  ];
-
   const blogs = [
     {
       url: `${baseUrl}/blog`,
@@ -89,17 +63,19 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...blogSlugs.map((slug) => ({
-      url: `${baseUrl}/blog/${slug}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })),
   ];
 
   // Location pages
   const locationPages = locationLinks.map((location) => ({
     url: `${baseUrl}${location.href}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  // Case study pages
+  const caseStudyPages = caseStudies.map(({ slug }) => ({
+    url: `${baseUrl}/case-studies/${slug}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
@@ -114,7 +90,7 @@ export default function sitemap() {
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/Privacy`,
+      url: `${baseUrl}/privacy-policy`,
       lastModified: now,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -127,6 +103,7 @@ export default function sitemap() {
     ...industries,
     ...blogs,
     ...locationPages,
+    ...caseStudyPages,
     ...legalPages,
   ];
 }

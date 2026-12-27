@@ -233,7 +233,7 @@ const organizationSchema = {
   url: "https://hiphipvideos.com",
   description:
     "Video production company in Hyderabad providing commercial, corporate, product, explainer, animation and motion graphics services.",
-  telephone: "+91 63021 11807",
+  telephone: "+91 63010 22795",
   email: "info@hiphipvideos.com",
 };
 
