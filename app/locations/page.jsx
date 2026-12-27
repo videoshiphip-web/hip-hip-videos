@@ -1,56 +1,114 @@
+import Image from "next/image";
 import Link from "next/link";
-import { locations } from "./data";
+import { countries } from "./content";
+import { headOffice, phoneLink } from "./data";
+import {
+  breadcrumbs,
+  buttonBlack,
+  container,
+  ContactPanel,
+  StructuredData,
+} from "./parts";
+
+const title = "Where We Work: US, UK, UAE, Saudi Arabia & India";
+const description =
+  "HipHipVideos creates AI and animated videos in Hyderabad for clients in the United States, United Kingdom, UAE, Saudi Arabia and India. Find your country.";
 
 export const metadata = {
-  title: "Global Video Production Locations | HipHipVideos",
-  description:
-    "Explore video production services from HipHipVideos across India, USA, UK, UAE, Saudi Arabia and other international markets.",
-  alternates: {
-    canonical: "/locations",
+  title,
+  description,
+  alternates: { canonical: "/locations" },
+  openGraph: {
+    title: `${title} | HipHipVideos`,
+    description,
+    url: "/locations",
+    siteName: "HipHipVideos",
+    type: "website",
+    images: ["/location-images/usa.jpg"],
   },
 };
 
 export default function LocationsPage() {
   return (
-    <main className="min-h-screen bg-[#07111F] text-white pt-32 pb-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-3xl mb-14">
-          <p className="text-[#CCFF00] uppercase tracking-[4px] text-sm mb-4">
-            Our Locations
-          </p>
+    <div className="bg-white text-neutral-950">
+      <StructuredData
+        data={[
+          breadcrumbs([
+            ["Home", ""],
+            ["Locations", "/locations"],
+          ]),
+        ]}
+      />
 
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Video Production Services Across Global Markets
-          </h1>
+      <section className={`${container} pb-0! md:pb-0!`}>
+        <h1 className="max-w-[960px] text-balance text-[42px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-[56px] lg:text-[78px]">
+          Made in Hyderabad, for brands around the world
+        </h1>
+        <p className="mt-7 max-w-[600px] text-lg leading-[1.65] text-neutral-600">
+          We create AI and animated videos online, so distance makes no
+          difference. Choose your country to see how we work with companies like
+          yours.
+        </p>
+      </section>
 
-          <p className="text-gray-300 text-lg leading-8">
-            Discover the markets and cities where HipHipVideos can discuss your
-            video production requirements. Contact our team to confirm project
-            availability and production arrangements for your location.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {locations.map((country) => (
+      <section className={container}>
+        <div className="grid gap-5 md:grid-cols-6">
+          {countries.map((country, index) => (
             <Link
               key={country.slug}
               href={`/locations/${country.slug}`}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 hover:border-[#CCFF00] transition"
+              className={`group relative isolate flex min-h-[340px] items-end overflow-hidden rounded-[28px] bg-neutral-950 text-white! lg:min-h-[400px] ${
+                index < 2 ? "md:col-span-3" : "md:col-span-2"
+              }`}
             >
-              <h2 className="text-2xl font-bold text-[#CCFF00] mb-4">
-                {country.name}
-              </h2>
-
-              <p className="text-gray-400 text-sm mb-5">
-                Explore video production services and city coverage in{" "}
-                {country.name}.
-              </p>
-
-              <span className="text-white text-sm">Explore locations →</span>
+              <Image
+                src={country.image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
+                style={{ objectPosition: country.imagePosition }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/45 to-black/10"
+              />
+              <div className="p-7 sm:p-8">
+                <h2 className="text-[30px] font-semibold leading-tight tracking-[-0.03em] lg:text-[36px]">
+                  {country.name}
+                </h2>
+                <p className="mt-2 leading-relaxed text-neutral-200">
+                  {country.summary}
+                </p>
+              </div>
             </Link>
           ))}
         </div>
-      </div>
-    </main>
+
+        <div className="mt-5 grid gap-8 rounded-[28px] bg-neutral-100 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
+          <div>
+            <h2 className="text-[30px] font-semibold leading-tight tracking-[-0.03em] lg:text-[36px]">
+              Hyderabad head office
+            </h2>
+            <p className="mt-3 max-w-[560px] text-[17px] leading-relaxed text-neutral-600">
+              {headOffice.address}
+            </p>
+            <a
+              href={phoneLink(headOffice.phone)}
+              className="mt-3 inline-block text-lg font-semibold"
+            >
+              {headOffice.phone}
+            </a>
+          </div>
+          <div>
+            <Link href="/locations/india/hyderabad" className={buttonBlack}>
+              Visit the Hyderabad Page
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <ContactPanel title="Not sure where to start? Just ask" />
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { contacts, phoneLink } from "../locations/data";
 
 const SITE_URL = "https://www.hiphipvideos.com";
 
@@ -155,31 +156,31 @@ const work = [
   },
 ];
 
-// To show a contact number, add it between the quotes, for example: phone: "+1 212 555 0100"
+// The contact numbers come from app/locations/data.js
 const places = [
   {
     name: "United States",
     cities: "New York, San Francisco, Los Angeles, Austin, Miami",
     sectors: "SaaS, technology, D2C brands, startups and advertising",
-    phone: "",
+    slug: "usa",
   },
   {
     name: "United Arab Emirates",
     cities: "Dubai, Abu Dhabi, Sharjah",
     sectors: "Real estate, luxury brands, corporate businesses and e-commerce",
-    phone: "",
+    slug: "uae",
   },
   {
     name: "United Kingdom",
     cities: "London, Manchester, Birmingham",
     sectors: "SaaS, fashion, e-commerce and corporate brands",
-    phone: "",
+    slug: "uk",
   },
   {
     name: "Saudi Arabia",
     cities: "Riyadh, Jeddah",
     sectors: "Real estate, hospitality, corporate brands and advertising",
-    phone: "",
+    slug: "saudi-arabia",
   },
 ];
 
@@ -303,8 +304,8 @@ export default function AboutPage() {
             className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#0f0e0f_38%,rgba(15,14,15,0.62)_62%,rgba(15,14,15,0)_95%)] md:bg-[linear-gradient(to_top,rgba(15,14,15,0.7),rgba(15,14,15,0)_45%)]"
           />
 
-          <div className="flex max-w-[780px] flex-col gap-7 p-6 pb-10 sm:p-10 lg:p-[72px]">
-            <h1 className="text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[54px] lg:text-[72px]">
+          <div className="flex max-w-[780px] flex-col md:max-w-[62%] xl:max-w-[780px] gap-7 p-6 pb-10 sm:p-10 lg:p-[72px]">
+            <h1 className="text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[54px] xl:text-[72px]">
               The video creation company that skips the shoot
             </h1>
             <p className="max-w-[520px] text-[17px] leading-relaxed text-neutral-200 sm:text-lg">
@@ -661,14 +662,15 @@ export default function AboutPage() {
               <p className="flex-1 leading-relaxed text-neutral-600">
                 {place.sectors}
               </p>
-              {place.phone && (
-                <a
-                  href={`tel:${place.phone.replace(/[^+\d]/g, "")}`}
-                  className="border-t border-neutral-200 pt-3.5 font-semibold"
-                >
-                  {place.phone}
-                </a>
-              )}
+              <p className="border-t border-neutral-200 pt-3.5 font-semibold">
+                {phoneLink(contacts[place.slug]) ? (
+                  <a href={phoneLink(contacts[place.slug])}>
+                    {contacts[place.slug]}
+                  </a>
+                ) : (
+                  contacts[place.slug]
+                )}
+              </p>
             </div>
           ))}
         </div>

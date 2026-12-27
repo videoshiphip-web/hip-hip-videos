@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { locationLinks } from "../locations/data";
 
 const services = [
   {
@@ -52,189 +53,11 @@ const industries = [
   { name: "Consumer Products", href: "/industries/consumer-products" },
 ];
 
-const locations = [
-  {
-    name: "India",
-    href: "/locations/india",
-    cities: [
-      { name: "Hyderabad", href: "/locations/india/hyderabad" },
-      { name: "Mumbai", href: "/locations/india/mumbai" },
-      { name: "Bangalore", href: "/locations/india/bangalore" },
-      { name: "Chennai", href: "/locations/india/chennai" },
-      { name: "Delhi", href: "/locations/india/delhi" },
-      { name: "Pune", href: "/locations/india/pune" },
-      { name: "Kolkata", href: "/locations/india/kolkata" },
-      { name: "Ahmedabad", href: "/locations/india/ahmedabad" },
-      { name: "Jaipur", href: "/locations/india/jaipur" },
-      { name: "Lucknow", href: "/locations/india/lucknow" },
-      { name: "Chandigarh", href: "/locations/india/chandigarh" },
-      { name: "Indore", href: "/locations/india/indore" },
-      { name: "Nagpur", href: "/locations/india/nagpur" },
-      { name: "Kochi", href: "/locations/india/kochi" },
-      { name: "Coimbatore", href: "/locations/india/coimbatore" },
-      { name: "Surat", href: "/locations/india/surat" },
-      { name: "Visakhapatnam", href: "/locations/india/visakhapatnam" },
-      { name: "Bhopal", href: "/locations/india/bhopal" },
-      { name: "Vadodara", href: "/locations/india/vadodara" },
-      { name: "Noida", href: "/locations/india/noida" },
-      { name: "Gurugram", href: "/locations/india/gurugram" },
-    ],
-  },
-  {
-    name: "USA",
-    href: "/locations/usa",
-    cities: [
-      { name: "New York", href: "/locations/usa/new-york" },
-      { name: "Los Angeles", href: "/locations/usa/los-angeles" },
-      { name: "Chicago", href: "/locations/usa/chicago" },
-      { name: "San Francisco", href: "/locations/usa/san-francisco" },
-      { name: "Miami", href: "/locations/usa/miami" },
-      { name: "Seattle", href: "/locations/usa/seattle" },
-      { name: "Austin", href: "/locations/usa/austin" },
-      { name: "Boston", href: "/locations/usa/boston" },
-      { name: "Dallas", href: "/locations/usa/dallas" },
-      { name: "Atlanta", href: "/locations/usa/atlanta" },
-      { name: "Houston", href: "/locations/usa/houston" },
-      { name: "Washington DC", href: "/locations/usa/washington-dc" },
-    ],
-  },
-  {
-    name: "United Kingdom",
-    href: "/locations/uk",
-    cities: [
-      { name: "London", href: "/locations/uk/london" },
-      { name: "Manchester", href: "/locations/uk/manchester" },
-      { name: "Birmingham", href: "/locations/uk/birmingham" },
-      { name: "Leeds", href: "/locations/uk/leeds" },
-      { name: "Glasgow", href: "/locations/uk/glasgow" },
-      { name: "Edinburgh", href: "/locations/uk/edinburgh" },
-      { name: "Bristol", href: "/locations/uk/bristol" },
-      { name: "Liverpool", href: "/locations/uk/liverpool" },
-    ],
-  },
-  {
-    name: "Saudi Arabia",
-    href: "/locations/saudi-arabia",
-    cities: [
-      { name: "Riyadh", href: "/locations/saudi-arabia/riyadh" },
-      { name: "Jeddah", href: "/locations/saudi-arabia/jeddah" },
-      { name: "Dammam", href: "/locations/saudi-arabia/dammam" },
-      { name: "Mecca", href: "/locations/saudi-arabia/mecca" },
-      { name: "Medina", href: "/locations/saudi-arabia/medina" },
-      { name: "Khobar", href: "/locations/saudi-arabia/khobar" },
-    ],
-  },
-  {
-    name: "UAE",
-    href: "/locations/uae",
-    cities: [
-      { name: "Dubai", href: "/locations/uae/dubai" },
-      { name: "Abu Dhabi", href: "/locations/uae/abu-dhabi" },
-      { name: "Sharjah", href: "/locations/uae/sharjah" },
-      { name: "Ajman", href: "/locations/uae/ajman" },
-    ],
-  },
-  {
-    name: "Canada",
-    href: "/locations/canada",
-    cities: [
-      { name: "Toronto", href: "/locations/canada/toronto" },
-      { name: "Vancouver", href: "/locations/canada/vancouver" },
-      { name: "Montreal", href: "/locations/canada/montreal" },
-      { name: "Calgary", href: "/locations/canada/calgary" },
-      { name: "Ottawa", href: "/locations/canada/ottawa" },
-    ],
-  },
-  {
-    name: "Australia",
-    href: "/locations/australia",
-    cities: [
-      { name: "Sydney", href: "/locations/australia/sydney" },
-      { name: "Melbourne", href: "/locations/australia/melbourne" },
-      { name: "Brisbane", href: "/locations/australia/brisbane" },
-      { name: "Perth", href: "/locations/australia/perth" },
-      { name: "Adelaide", href: "/locations/australia/adelaide" },
-    ],
-  },
-  {
-    name: "Singapore",
-    href: "/locations/singapore",
-    cities: [
-      { name: "Singapore City", href: "/locations/singapore/singapore-city" },
-    ],
-  },
-  {
-    name: "Germany",
-    href: "/locations/germany",
-    cities: [
-      { name: "Berlin", href: "/locations/germany/berlin" },
-      { name: "Munich", href: "/locations/germany/munich" },
-      { name: "Frankfurt", href: "/locations/germany/frankfurt" },
-      { name: "Hamburg", href: "/locations/germany/hamburg" },
-    ],
-  },
-  {
-    name: "France",
-    href: "/locations/france",
-    cities: [
-      { name: "Paris", href: "/locations/france/paris" },
-      { name: "Lyon", href: "/locations/france/lyon" },
-      { name: "Marseille", href: "/locations/france/marseille" },
-    ],
-  },
-  {
-    name: "Netherlands",
-    href: "/locations/netherlands",
-    cities: [
-      { name: "Amsterdam", href: "/locations/netherlands/amsterdam" },
-      { name: "Rotterdam", href: "/locations/netherlands/rotterdam" },
-    ],
-  },
-  {
-    name: "New Zealand",
-    href: "/locations/new-zealand",
-    cities: [
-      { name: "Auckland", href: "/locations/new-zealand/auckland" },
-      { name: "Wellington", href: "/locations/new-zealand/wellington" },
-    ],
-  },
-  {
-    name: "South Africa",
-    href: "/locations/south-africa",
-    cities: [
-      { name: "Johannesburg", href: "/locations/south-africa/johannesburg" },
-      { name: "Cape Town", href: "/locations/south-africa/cape-town" },
-      { name: "Durban", href: "/locations/south-africa/durban" },
-    ],
-  },
-  {
-    name: "Qatar",
-    href: "/locations/qatar",
-    cities: [{ name: "Doha", href: "/locations/qatar/doha" }],
-  },
-  {
-    name: "Kuwait",
-    href: "/locations/kuwait",
-    cities: [{ name: "Kuwait City", href: "/locations/kuwait/kuwait-city" }],
-  },
-  {
-    name: "Oman",
-    href: "/locations/oman",
-    cities: [{ name: "Muscat", href: "/locations/oman/muscat" }],
-  },
-  {
-    name: "Bahrain",
-    href: "/locations/bahrain",
-    cities: [{ name: "Manama", href: "/locations/bahrain/manama" }],
-  },
-];
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [mobileServices, setMobileServices] = useState(false);
   const [mobileIndustries, setMobileIndustries] = useState(false);
   const [mobileLocations, setMobileLocations] = useState(false);
-  const [openCountry, setOpenCountry] = useState(null);
   const [desktopMenu, setDesktopMenu] = useState(null);
 
   const closeMobileMenu = () => {
@@ -242,7 +65,6 @@ export default function Navbar() {
     setMobileServices(false);
     setMobileIndustries(false);
     setMobileLocations(false);
-    setOpenCountry(null);
   };
 
   const navLink =
@@ -395,36 +217,23 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.2 }}
-                  className={`${dropdown} max-h-[75vh] w-[340px] overflow-y-auto`}
+                  className={`${dropdown} w-[280px]`}
                 >
                   <Link
                     href="/locations"
                     className="block rounded-lg px-4 py-3 text-sm font-semibold text-black hover:bg-black/5"
                   >
-                    All Global Locations →
+                    All Locations
                   </Link>
 
-                  {locations.map((country) => (
-                    <div key={country.href} className="mb-2">
-                      <Link
-                        href={country.href}
-                        className="block rounded-lg px-4 py-2 text-sm font-bold text-black hover:bg-black/5"
-                      >
-                        {country.name}
-                      </Link>
-
-                      <div className="grid grid-cols-2 gap-1 px-3">
-                        {country.cities.map((city) => (
-                          <Link
-                            key={city.href}
-                            href={city.href}
-                            className="rounded-md px-2 py-2 text-xs text-gray-600 transition hover:bg-black/5 hover:text-black"
-                          >
-                            {city.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
+                  {locationLinks.map((location) => (
+                    <Link
+                      key={location.href}
+                      href={location.href}
+                      className="block rounded-lg px-4 py-2.5 text-sm text-black transition hover:bg-black/5"
+                    >
+                      {location.name}
+                    </Link>
                   ))}
                 </motion.div>
               )}
@@ -615,64 +424,18 @@ export default function Navbar() {
                           onClick={closeMobileMenu}
                           className="py-2 text-center text-sm font-semibold"
                         >
-                          All Global Locations →
+                          All Locations
                         </Link>
 
-                        {locations.map((country) => (
-                          <div
-                            key={country.href}
-                            className="border-b border-black/5 pb-1"
+                        {locationLinks.map((location) => (
+                          <Link
+                            key={location.href}
+                            href={location.href}
+                            onClick={closeMobileMenu}
+                            className="py-2 text-center text-sm text-gray-600 hover:text-black"
                           >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setOpenCountry(
-                                  openCountry === country.name
-                                    ? null
-                                    : country.name,
-                                )
-                              }
-                              className="flex w-full items-center justify-between px-3 py-2 text-sm text-black"
-                              aria-expanded={openCountry === country.name}
-                            >
-                              <span>{country.name}</span>
-                              <span>
-                                {openCountry === country.name ? "−" : "+"}
-                              </span>
-                            </button>
-
-                            <AnimatePresence>
-                              {openCountry === country.name && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  className="overflow-hidden"
-                                >
-                                  <div className="grid grid-cols-2 gap-1 px-2 pb-2">
-                                    <Link
-                                      href={country.href}
-                                      onClick={closeMobileMenu}
-                                      className="col-span-2 rounded-md py-2 text-center text-xs font-semibold hover:bg-black/5"
-                                    >
-                                      All {country.name} Locations
-                                    </Link>
-
-                                    {country.cities.map((city) => (
-                                      <Link
-                                        key={city.href}
-                                        href={city.href}
-                                        onClick={closeMobileMenu}
-                                        className="rounded-md py-2 text-center text-xs text-gray-600 hover:bg-black/5 hover:text-black"
-                                      >
-                                        {city.name}
-                                      </Link>
-                                    ))}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
+                            {location.name}
+                          </Link>
                         ))}
                       </div>
                     </motion.div>

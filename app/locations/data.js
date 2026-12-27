@@ -1,152 +1,37 @@
-export const locations = [
-  {
-    name: "India",
-    slug: "india",
-    cities: [
-      "Hyderabad",
-      "Mumbai",
-      "Bangalore",
-      "Chennai",
-      "Delhi",
-      "Pune",
-      "Kolkata",
-      "Ahmedabad",
-      "Jaipur",
-      "Lucknow",
-      "Chandigarh",
-      "Indore",
-      "Nagpur",
-      "Kochi",
-      "Coimbatore",
-      "Surat",
-      "Visakhapatnam",
-      "Bhopal",
-      "Vadodara",
-      "Noida",
-      "Gurugram",
-    ],
-  },
-  {
-    name: "USA",
-    slug: "usa",
-    cities: [
-      "New York",
-      "Los Angeles",
-      "Chicago",
-      "San Francisco",
-      "Miami",
-      "Seattle",
-      "Austin",
-      "Boston",
-      "Dallas",
-      "Atlanta",
-      "Houston",
-      "Washington DC",
-    ],
-  },
-  {
-    name: "United Kingdom",
-    slug: "uk",
-    cities: [
-      "London",
-      "Manchester",
-      "Birmingham",
-      "Leeds",
-      "Glasgow",
-      "Edinburgh",
-      "Bristol",
-      "Liverpool",
-    ],
-  },
-  {
-    name: "Saudi Arabia",
-    slug: "saudi-arabia",
-    cities: ["Riyadh", "Jeddah", "Dammam", "Mecca", "Medina", "Khobar"],
-  },
-  {
-    name: "UAE",
-    slug: "uae",
-    cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"],
-  },
-  {
-    name: "Canada",
-    slug: "canada",
-    cities: ["Toronto", "Vancouver", "Montreal", "Calgary", "Ottawa"],
-  },
-  {
-    name: "Australia",
-    slug: "australia",
-    cities: ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"],
-  },
-  {
-    name: "Singapore",
-    slug: "singapore",
-    cities: ["Singapore City"],
-  },
-  {
-    name: "Germany",
-    slug: "germany",
-    cities: ["Berlin", "Munich", "Frankfurt", "Hamburg"],
-  },
-  {
-    name: "France",
-    slug: "france",
-    cities: ["Paris", "Lyon", "Marseille"],
-  },
-  {
-    name: "Netherlands",
-    slug: "netherlands",
-    cities: ["Amsterdam", "Rotterdam"],
-  },
-  {
-    name: "New Zealand",
-    slug: "new-zealand",
-    cities: ["Auckland", "Wellington"],
-  },
-  {
-    name: "South Africa",
-    slug: "south-africa",
-    cities: ["Johannesburg", "Cape Town", "Durban"],
-  },
-  {
-    name: "Qatar",
-    slug: "qatar",
-    cities: ["Doha"],
-  },
-  {
-    name: "Kuwait",
-    slug: "kuwait",
-    cities: ["Kuwait City"],
-  },
-  {
-    name: "Oman",
-    slug: "oman",
-    cities: ["Muscat"],
-  },
-  {
-    name: "Bahrain",
-    slug: "bahrain",
-    cities: ["Manama"],
-  },
+/* =========================================
+   CONTACT NUMBERS: change them here only.
+   The dummy numbers show on the website but are not clickable.
+   Once you type a real number, it becomes clickable by itself.
+========================================= */
+
+export const contacts = {
+  usa: "+1 000 000 0000",
+  uae: "+971 00 000 0000",
+  uk: "+44 0000 000000",
+  "saudi-arabia": "+966 00 000 0000",
+  india: "+91 63010 22795",
+};
+
+export const headOffice = {
+  phone: "+91 63010 22795",
+  whatsapp: "916301022795",
+  email: "info@hiphipvideos.com",
+  address:
+    "Sattva Magnus Commercial Building, Shaikpet, Jubilee Hills, Hyderabad, Telangana 500008",
+};
+
+// Returns a phone link, or null while the number is still a dummy.
+export function phoneLink(phone) {
+  if (!phone || /^\+\d{1,3}( 0+)+$/.test(phone)) return null;
+  return `tel:${phone.replace(/[^+\d]/g, "")}`;
+}
+
+// The list shown in the Locations menu.
+export const locationLinks = [
+  { name: "United States", href: "/locations/usa" },
+  { name: "UAE", href: "/locations/uae" },
+  { name: "United Kingdom", href: "/locations/uk" },
+  { name: "Saudi Arabia", href: "/locations/saudi-arabia" },
+  { name: "India", href: "/locations/india" },
+  { name: "Hyderabad (Head Office)", href: "/locations/india/hyderabad" },
 ];
-
-export function slugify(value) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-export function getCountry(countrySlug) {
-  return locations.find((country) => country.slug === countrySlug);
-}
-
-export function getCity(countrySlug, citySlug) {
-  const country = getCountry(countrySlug);
-
-  if (!country) return null;
-
-  return country.cities.find((city) => slugify(city) === citySlug);
-}

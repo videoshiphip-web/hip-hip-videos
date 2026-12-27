@@ -1,4 +1,4 @@
-import { locations, slugify } from "./locations/data";
+import { locationLinks } from "./locations/data";
 
 const baseUrl = "https://hiphipvideos.com";
 
@@ -97,23 +97,13 @@ export default function sitemap() {
     })),
   ];
 
-  // Country location pages
-  const countryPages = locations.map((country) => ({
-    url: `${baseUrl}/locations/${country.slug}`,
+  // Location pages
+  const locationPages = locationLinks.map((location) => ({
+    url: `${baseUrl}${location.href}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
-
-  // City location pages
-  const cityPages = locations.flatMap((country) =>
-    country.cities.map((city) => ({
-      url: `${baseUrl}/locations/${country.slug}/${slugify(city)}`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })),
-  );
 
   // Legal pages
   const legalPages = [
@@ -136,8 +126,7 @@ export default function sitemap() {
     ...services,
     ...industries,
     ...blogs,
-    ...countryPages,
-    ...cityPages,
+    ...locationPages,
     ...legalPages,
   ];
 }
