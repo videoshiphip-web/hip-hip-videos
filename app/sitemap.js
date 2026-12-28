@@ -14,6 +14,7 @@ export default function sitemap() {
     "/about",
     "/process",
     "/quote",
+    "/book-a-meeting",
     "/portfolio",
     "/case-studies",
     "/services",

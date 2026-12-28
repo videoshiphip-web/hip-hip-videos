@@ -36,7 +36,6 @@ export async function POST(request) {
     const projectType = line(data.projectType);
     const industry = line(data.industry);
     const budget = line(data.budget);
-    const meetingTime = line(data.meetingTime);
     const message = text(data.message, 5000);
 
     if (!name || !projectType || !message) {
@@ -63,7 +62,7 @@ export async function POST(request) {
       to: SEND_TO,
       replyTo: email || undefined,
 
-      subject: `${meetingTime ? "Meeting Request" : "New Video Project Enquiry"} - ${name}`,
+      subject: `New Video Project Enquiry - ${name}`,
 
       text: `
 NEW VIDEO PROJECT ENQUIRY
@@ -72,7 +71,7 @@ Name: ${name}
 Email: ${email || "Not provided"}
 Phone: ${phone || "Not provided"}
 
-${meetingTime ? `Wants a meeting: ${meetingTime}\n` : ""}Project Type: ${projectType}
+Project Type: ${projectType}
 Industry: ${industry || "Not provided"}
 Budget: ${budget || "Not provided"}
 
@@ -107,12 +106,6 @@ ${message}
               <strong>Phone:</strong><br>
               ${safe(phone || "Not provided")}
             </p>
-
-            ${
-              meetingTime
-                ? `<p><strong>Wants a meeting:</strong><br>${safe(meetingTime)}</p>`
-                : ""
-            }
 
             <hr>
 

@@ -23,6 +23,7 @@ const groups = [
       { name: "Our Process", href: "/process" },
       { name: "Blog", href: "/blog" },
       { name: "Get a Quote", href: "/quote" },
+      { name: "Book a Meeting", href: "/book-a-meeting" },
     ],
   },
   { name: "Services", links: serviceLinks },

@@ -1,10 +1,8 @@
-import { Suspense } from "react";
 import QuoteForm from "../home/QuoteForm";
 import { headOffice } from "../locations/data";
 import { breadcrumbs, Faqs, faqSchema, SITE_URL, StructuredData } from "../locations/parts";
-import QuotePageForm from "./QuotePageForm";
 
-const title = "Get a Free Video Quote or Book a Meeting";
+const title = "Get a Free Quote for Your AI Video";
 const description =
   "Tell HipHipVideos about your product and get an idea and a quote for your AI or animated video. No shoot needed. Call or WhatsApp +91 63010 22795.";
 
@@ -28,6 +26,7 @@ const contacts = [
   ["Call", headOffice.phone, "tel:+916301022795"],
   ["WhatsApp", "Chat with us", `https://wa.me/${headOffice.whatsapp}`],
   ["Email", headOffice.email, `mailto:${headOffice.email}`],
+  ["Meet online", "Book a time", "/book-a-meeting"],
 ];
 
 const steps = [
@@ -40,7 +39,7 @@ const faqs = [
   ["What should I send you?", "Photos or design files of your product, your logo, and a few lines about who the video is for. We write the script."],
   ["What decides the price?", "The length, the style and the number of scenes. Your quote lists what’s included, with the rounds of changes."],
   ["What if I don’t know which video I need?", "Choose “Not sure yet” in the form and tell us your goal. We’ll suggest the right video."],
-  ["Can we meet online?", "Yes. Choose “A meeting” in the form and give us a day, a time and your city. We’ll reply to confirm it."],
+  ["Can we meet online?", "Yes. Open the Book a Meeting page and pick a time for a free 30-minute online meeting."],
 ].map(([question, answer]) => ({ question, answer }));
 
 export default function QuotePage() {
@@ -80,9 +79,7 @@ export default function QuotePage() {
             </dl>
           </div>
 
-          <Suspense fallback={<QuoteForm full />}>
-            <QuotePageForm />
-          </Suspense>
+          <QuoteForm full />
 
           <dl className="text-[17px] text-neutral-400 lg:hidden">
             {contacts.map(([name, value, href]) => (

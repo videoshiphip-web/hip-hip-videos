@@ -82,8 +82,8 @@ export default function FloatingContactButtons() {
     "flex h-[58px] w-[58px] items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300";
 
   // Avoid displaying the wrong buttons while detecting country
-  // The Quote page has its own form and contact links.
-  if (pathname === "/quote") return null;
+  // These pages have their own form, calendar and contact links.
+  if (pathname === "/quote" || pathname === "/book-a-meeting") return null;
 
   if (isIndia === null) {
     return null;
@@ -169,7 +169,7 @@ export default function FloatingContactButtons() {
 
           {/* INTERNATIONAL - BOOK A MEETING BUTTON */}
           <motion.a
-            href="/quote?for=meeting"
+            href="/book-a-meeting"
             aria-label="Book a meeting"
             onClick={handleMeetingClick}
             whileHover={{ scale: 1.05, y: -3 }}

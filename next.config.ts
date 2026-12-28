@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Addresses that were linked on the site but never existed.
+      { source: "/meeting", destination: "/book-a-meeting", permanent: false },
       { source: "/contact", destination: "/quote", permanent: true },
       { source: "/work", destination: "/portfolio", permanent: true },
       { source: "/services/commercial-video-creation", destination: "/services/commercial-video-production", permanent: true },

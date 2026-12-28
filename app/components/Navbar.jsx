@@ -212,7 +212,7 @@ export default function Navbar() {
         {/* DESKTOP CTA BUTTONS */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
-            href="/quote?for=meeting"
+            href="/book-a-meeting"
             className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-xl border border-black bg-white px-5 text-sm font-semibold !text-black transition-all duration-300 hover:bg-black hover:!text-white"
           >
             <span className="!text-inherit">Book a Meeting</span>
@@ -415,7 +415,7 @@ export default function Navbar() {
               <li className="w-full max-w-[280px] pt-3">
                 <div className="flex flex-col gap-3">
                   <Link
-                    href="/quote?for=meeting"
+                    href="/book-a-meeting"
                     onClick={closeMobileMenu}
                     className="block rounded-lg border border-black bg-white py-3 text-center font-semibold !text-black transition-all hover:bg-black hover:!text-white"
                   >
