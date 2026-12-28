@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Every enquiry from the website goes to this address.
+const SEND_TO = "info@hiphipvideos.com";
+
 // Text typed by a visitor is made safe before it goes into the email.
 const safe = (value) =>
   String(value).replace(
@@ -33,6 +36,7 @@ export async function POST(request) {
     const projectType = line(data.projectType);
     const industry = line(data.industry);
     const budget = line(data.budget);
+    const meetingTime = line(data.meetingTime);
     const message = text(data.message, 5000);
 
     if (!name || !projectType || !message) {
@@ -44,22 +48,22 @@ export async function POST(request) {
 
     // GoDaddy SMTP
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
+      host: process.env.SMTP_HOST || "smtpout.secureserver.net",
+      port: Number(process.env.SMTP_PORT) || 465,
       secure: true,
       auth: {
-        user: process.env.SMTP_USER,
+        user: process.env.SMTP_USER || SEND_TO,
         pass: process.env.SMTP_PASSWORD,
       },
     });
 
     // Send email
     await transporter.sendMail({
-      from: `"HipHipVideos Website" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO,
+      from: `"HipHipVideos Website" <${process.env.SMTP_USER || SEND_TO}>`,
+      to: SEND_TO,
       replyTo: email || undefined,
 
-      subject: `New Video Project Enquiry - ${name}`,
+      subject: `${meetingTime ? "Meeting Request" : "New Video Project Enquiry"} - ${name}`,
 
       text: `
 NEW VIDEO PROJECT ENQUIRY
@@ -68,7 +72,7 @@ Name: ${name}
 Email: ${email || "Not provided"}
 Phone: ${phone || "Not provided"}
 
-Project Type: ${projectType}
+${meetingTime ? `Wants a meeting: ${meetingTime}\n` : ""}Project Type: ${projectType}
 Industry: ${industry || "Not provided"}
 Budget: ${budget || "Not provided"}
 
@@ -103,6 +107,12 @@ ${message}
               <strong>Phone:</strong><br>
               ${safe(phone || "Not provided")}
             </p>
+
+            ${
+              meetingTime
+                ? `<p><strong>Wants a meeting:</strong><br>${safe(meetingTime)}</p>`
+                : ""
+            }
 
             <hr>
 

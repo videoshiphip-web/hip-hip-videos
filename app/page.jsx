@@ -183,10 +183,10 @@ export default function Home() {
             className={`${styles.film} object-cover object-[91%_40%] lg:object-[72%_40%]`}
           />
           <span aria-hidden="true" className={`${styles.line} absolute inset-y-0 -ml-px w-0.5 bg-white`}>
-            <span className="absolute bottom-6 right-4 hidden whitespace-nowrap rounded-full bg-black/80 px-3.5 py-2 text-[15px] font-medium lg:block">
+            <span className="absolute bottom-6 right-4 hidden whitespace-nowrap rounded-full bg-black/80 px-3.5 py-2 text-[15px] font-medium xl:block">
               3D model
             </span>
-            <span className="absolute bottom-6 left-4 hidden whitespace-nowrap rounded-full bg-black/80 px-3.5 py-2 text-[15px] font-medium lg:block">
+            <span className="absolute bottom-6 left-4 hidden whitespace-nowrap rounded-full bg-black/80 px-3.5 py-2 text-[15px] font-medium xl:block">
               Finished film
             </span>
           </span>

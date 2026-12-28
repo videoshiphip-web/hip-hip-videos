@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/app/lib/analytics";
 
 export default function FloatingContactButtons() {
+  const pathname = usePathname();
   const [isIndia, setIsIndia] = useState(null);
 
   const phoneNumber = "916301022795";
@@ -80,6 +82,9 @@ export default function FloatingContactButtons() {
     "flex h-[58px] w-[58px] items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300";
 
   // Avoid displaying the wrong buttons while detecting country
+  // The Quote page has its own form and contact links.
+  if (pathname === "/quote") return null;
+
   if (isIndia === null) {
     return null;
   }
@@ -164,7 +169,7 @@ export default function FloatingContactButtons() {
 
           {/* INTERNATIONAL - BOOK A MEETING BUTTON */}
           <motion.a
-            href="/quote"
+            href="/quote?for=meeting"
             aria-label="Book a meeting"
             onClick={handleMeetingClick}
             whileHover={{ scale: 1.05, y: -3 }}
