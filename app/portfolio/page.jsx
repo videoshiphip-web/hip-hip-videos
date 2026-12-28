@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function PortfolioPage() {
   return (
-    <div className="-mt-10 bg-neutral-950 pt-3 text-white">
+    <div className="-mt-10 bg-neutral-950 pt-2.5 text-white">
       <StructuredData
         data={[
           breadcrumbs([
@@ -42,16 +42,25 @@ export default function PortfolioPage() {
         ]}
       />
 
-      <section
-        className={`${wide} flex flex-wrap items-end justify-between gap-x-16 gap-y-7 pb-12 pt-16 md:pb-14 md:pt-[88px]`}
-      >
-        <h1 className="max-w-[860px] text-balance text-[46px] font-semibold leading-none tracking-[-0.05em] sm:text-[64px] lg:text-[92px]">
-          See what we’ve created
-        </h1>
-        <p className="max-w-[420px] text-lg leading-[1.65] text-neutral-400">
-          Short films for products and brands. Every one was made on screen,
-          with AI and animation.
-        </p>
+      {/* Slim strip: 18% of the screen height */}
+      <section className="relative flex h-[18svh] min-h-[140px] max-h-[220px] items-center overflow-hidden">
+        <Image
+          src="/case-study-media/neemans-poster.jpg"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover object-[50%_54%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
+        <div className={`${wide} relative`}>
+          <h1 className="text-[32px] font-semibold leading-none tracking-[-0.045em] sm:text-[44px] lg:text-[52px]">
+            See what we’ve created
+          </h1>
+          <p className="mt-3 text-base leading-snug text-neutral-200 sm:text-lg">
+            Short films for products and brands, made with AI and animation.
+          </p>
+        </div>
       </section>
 
       <PortfolioFilms />

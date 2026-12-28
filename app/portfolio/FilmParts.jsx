@@ -13,19 +13,18 @@ export function PlayIcon({ className = "h-5 w-5" }) {
   );
 }
 
-export function FilmPicture({ film, first = false, className = "" }) {
+export function FilmPicture({ film, className = "" }) {
   const base = `https://i.ytimg.com/vi/${film.id}`;
 
   return (
     // Plain <img> on purpose: YouTube already serves these pictures resized.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`${base}/${first ? "maxresdefault" : "sddefault"}.jpg`}
-      srcSet={first ? undefined : `${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`}
-      sizes={first ? undefined : "(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw"}
+      src={`${base}/sddefault.jpg`}
+      srcSet={`${base}/sddefault.jpg 640w, ${base}/maxresdefault.jpg 1280w`}
+      sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw"
       alt=""
-      loading={first ? "eager" : "lazy"}
-      fetchPriority={first ? "high" : undefined}
+      loading="lazy"
       decoding="async"
       className={`absolute inset-0 h-full w-full object-cover ${className}`}
     />

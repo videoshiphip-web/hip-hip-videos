@@ -22,9 +22,6 @@ export const films = {
   yogaBar: { id: "EOpVxEiWg-s", name: "Yoga Bar", kind: "Concept film: healthy food ad, 15 seconds" },
 };
 
-// The large film at the top of the Portfolio page.
-export const featuredFilm = films.borosil;
-
 // "standIn" means the category is borrowing product ads until its own videos are ready.
 const categories = [
   {

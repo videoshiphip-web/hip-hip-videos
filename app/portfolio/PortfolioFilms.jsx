@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { wide, lineButton } from "../case-studies/parts";
-import { featuredFilm, tabs } from "./data";
+import { tabs } from "./data";
 import { FilmDialog, FilmPicture, PlayIcon } from "./FilmParts";
 
 const FIRST_FILMS = 9;
@@ -19,22 +19,8 @@ export default function PortfolioFilms() {
 
   return (
     <>
-      <section aria-label="Featured video" className="px-3 sm:px-5 md:px-6">
-        <button
-          type="button"
-          onClick={() => setPlaying(featuredFilm)}
-          className={`group relative block aspect-video max-h-[780px] w-full cursor-pointer overflow-hidden rounded-[20px] bg-neutral-900 sm:rounded-[28px] md:rounded-[32px] ${focus}`}
-        >
-          <FilmPicture film={featuredFilm} first />
-          <span className="absolute bottom-4 left-4 inline-flex min-h-[48px] items-center gap-3 rounded-full bg-white px-5 text-base font-semibold text-black transition-colors group-hover:bg-neutral-200 sm:bottom-8 sm:left-8 sm:min-h-[60px] sm:px-7 sm:text-[17px]">
-            <PlayIcon />
-            Play the {featuredFilm.name} concept film
-          </span>
-        </button>
-      </section>
-
-      <section aria-label="All videos" className={`${wide} py-16 md:pb-[120px] md:pt-24`}>
-        <div role="group" aria-label="Video categories" className="flex flex-wrap gap-2.5">
+      <section aria-label="All videos" className={`${wide} pb-16 pt-8 md:pb-[120px] md:pt-10`}>
+        <div role="group" aria-label="Video categories" className="-mx-5 flex gap-2.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {tabs.map((tab) => {
             const on = tab.name === active.name;
             return (
@@ -46,7 +32,7 @@ export default function PortfolioFilms() {
                   setActive(tab);
                   setShowAll(false);
                 }}
-                className={`min-h-[48px] cursor-pointer rounded-full border px-5 text-base! font-medium! transition-colors ${focus} ${
+                className={`min-h-[48px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-5 text-base! font-medium! transition-colors ${focus} ${
                   on
                     ? "border-white bg-white text-black"
                     : "border-neutral-600 text-white hover:border-white"
@@ -58,7 +44,7 @@ export default function PortfolioFilms() {
           })}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+        <div className="mt-9 flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
           <h2
             aria-live="polite"
             className="max-w-[780px] text-balance text-[30px] font-semibold leading-[1.1] tracking-[-0.04em] lg:text-[46px]"
@@ -73,7 +59,7 @@ export default function PortfolioFilms() {
           </Link>
         </div>
 
-        <ul className="mt-12 grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {films.map((film) => (
             <li key={film.id}>
               <button
