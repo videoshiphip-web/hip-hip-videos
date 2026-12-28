@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { wide, lineButton } from "../case-studies/parts";
 import { tabs } from "./data";
-import { FilmDialog, FilmPicture, PlayIcon } from "./FilmParts";
+import { FilmDialog, FilmPicture, PlayButton } from "./FilmParts";
 
 const FIRST_FILMS = 9;
 const focus =
@@ -72,9 +72,7 @@ export default function PortfolioFilms() {
                     film={film}
                     className="transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
                   />
-                  <span className="absolute bottom-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-black/70 text-white transition-colors group-hover:bg-white group-hover:text-black">
-                    <PlayIcon />
-                  </span>
+                  <PlayButton />
                 </span>
                 <span className="sr-only">Play video: </span>
                 <span className="mt-4 block text-[22px] font-semibold tracking-[-0.02em]">

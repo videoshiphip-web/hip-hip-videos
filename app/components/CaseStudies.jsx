@@ -11,13 +11,13 @@ export default function CaseStudies() {
   return (
     <section
       aria-labelledby="case-studies-heading"
-      className="bg-black text-white"
+      className="bg-neutral-950 text-white"
     >
-      <div className="mx-auto w-full max-w-[1360px] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <div className="mx-auto w-full max-w-[1360px] px-5 py-14 sm:px-8 lg:px-10 lg:py-[78px]">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
           <h2
             id="case-studies-heading"
-            className="max-w-[800px] text-balance text-[40px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-[54px] lg:text-[72px]"
+            className="max-w-[1060px] text-balance text-[36px] font-semibold leading-[1.03] tracking-[-0.045em] sm:text-[46px] lg:text-[66px]"
           >
             See how our videos come together
           </h2>
@@ -29,7 +29,7 @@ export default function CaseStudies() {
           </Link>
         </div>
 
-        <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <div className="relative aspect-video overflow-hidden rounded-[20px] bg-neutral-900 sm:rounded-[28px]">
             {caseStudies.map((study, index) => (
               <Image
@@ -60,7 +60,7 @@ export default function CaseStudies() {
                       onPointerEnter={(event) => {
                         if (event.pointerType === "mouse") setActive(index);
                       }}
-                      className={`min-h-[76px] w-full cursor-pointer py-5 text-left text-[30px]! font-semibold! leading-tight! tracking-[-0.04em]! transition-colors focus-visible:outline-2 focus-visible:outline-white lg:text-[40px]! ${
+                      className={`min-h-[76px] w-full cursor-pointer py-5 text-left text-[28px]! font-semibold! leading-tight! tracking-[-0.03em]! transition-colors focus-visible:outline-2 focus-visible:outline-white ${
                         open ? "text-white" : "text-neutral-400"
                       }`}
                     >

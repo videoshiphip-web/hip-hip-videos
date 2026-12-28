@@ -1,0 +1,91 @@
+"use client";
+
+import { useState } from "react";
+
+const needs = [
+  "Product ad",
+  "Product demo",
+  "App or SaaS video",
+  "Real estate video",
+  "Franchise video",
+  "Pitch video",
+  "Business explainer",
+  "Animation or motion graphics",
+  "Not sure yet",
+];
+
+const label = "flex flex-col gap-2 text-base font-semibold";
+const field =
+  "w-full rounded-xl border border-neutral-500 bg-white px-4 text-[17px] font-normal text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950";
+
+export default function QuoteForm() {
+  const [state, setState] = useState("ready");
+  const [problem, setProblem] = useState("");
+
+  async function send(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setState("sending");
+    setProblem("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        setProblem(response.status === 400 ? result.message : "");
+        setState("failed");
+        return;
+      }
+      form.reset();
+      setState("sent");
+    } catch {
+      setState("failed");
+    }
+  }
+
+  return (
+    <form
+      onSubmit={send}
+      className="flex min-w-0 flex-col gap-[22px] rounded-3xl bg-white p-6 text-neutral-950 sm:p-10"
+    >
+      <div className="grid gap-x-4 gap-y-[22px] sm:grid-cols-2">
+        <label className={label}>
+          Your name
+          <input name="name" type="text" required maxLength={100} autoComplete="name" className={`${field} h-[54px]`} />
+        </label>
+        <label className={label}>
+          Phone or email
+          <input name="contact" type="text" required maxLength={150} autoComplete="email" className={`${field} h-[54px]`} />
+        </label>
+      </div>
+      <label className={label}>
+        What do you need?
+        <select name="projectType" className={`${field} h-[54px]`}>
+          {needs.map((need) => (
+            <option key={need}>{need}</option>
+          ))}
+        </select>
+      </label>
+      <label className={label}>
+        About your product
+        <textarea name="message" required rows={3} maxLength={3000} className={`${field} py-3.5 leading-normal`} />
+      </label>
+      <button
+        type="submit"
+        disabled={state === "sending"}
+        className="min-h-[58px] cursor-pointer rounded-full bg-neutral-950 px-7 text-[17px]! font-semibold! text-white transition-colors hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 disabled:cursor-wait disabled:bg-neutral-600"
+      >
+        {state === "sending" ? "Sending…" : "Get My Free Quote"}
+      </button>
+      <p role="status" className="text-[17px] leading-normal empty:hidden">
+        {state === "sent" && "Thank you. We’ve got your message and will reply with an idea and a quote."}
+        {state === "failed" &&
+          (problem || "Your message wasn’t sent. Please try again, or call or WhatsApp +91 63010 22795.")}
+      </p>
+    </form>
+  );
+}

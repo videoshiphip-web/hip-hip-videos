@@ -16,35 +16,12 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "HipHipVideos | Product & Business Video Production",
+    default: "HipHipVideos | AI Video Creation Company",
     template: "%s | HipHipVideos",
   },
 
   description:
-    "HipHipVideos creates high-quality product and business videos for brands, startups and companies. Explore commercial videos, corporate films, product videos, SaaS videos, AI video ads, animations and brand storytelling.",
-
-  keywords: [
-    "product video production",
-    "business video production",
-    "product video company",
-    "business video production company",
-    "commercial video production",
-    "corporate video production",
-    "product advertisement videos",
-    "SaaS video production",
-    "AI video ads",
-    "2D animation videos",
-    "3D product animation",
-    "explainer videos",
-    "brand videos",
-    "D2C video production",
-    "real estate video production",
-    "industrial video production",
-    "manufacturing videos",
-    "video production Hyderabad",
-    "product video production Hyderabad",
-    "business video production Hyderabad",
-  ],
+    "HipHipVideos is an AI video creation company in Hyderabad, India. Product ads, demos and explainers made with AI and animation, without a shoot.",
 
   authors: [
     {
@@ -79,17 +56,17 @@ export const metadata = {
     url: siteUrl,
     siteName: "HipHipVideos",
 
-    title: "HipHipVideos | Product & Business Video Production",
+    title: "HipHipVideos | AI Video Creation Company",
 
     description:
-      "Professional product and business video production for brands, startups and companies. From AI video ads and product animations to corporate and commercial videos.",
+      "Product ads, demos and explainers made with AI and animation, without a shoot.",
 
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "HipHipVideos - Product & Business Video Production",
+        alt: "HipHipVideos, AI video creation company",
       },
     ],
   },
@@ -97,10 +74,10 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "HipHipVideos | Product & Business Video Production",
+    title: "HipHipVideos | AI Video Creation Company",
 
     description:
-      "Professional product and business videos for brands, startups and companies.",
+      "Product ads, demos and explainers made with AI and animation, without a shoot.",
 
     images: ["/og-image.jpg"],
   },
@@ -114,7 +91,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const businessSchema = {
     "@context": "https://schema.org",
-    "@type": "VideoProductionCompany",
+    "@type": "ProfessionalService",
 
     "@id": `${siteUrl}/#business`,
 
@@ -122,12 +99,14 @@ export default function RootLayout({ children }) {
 
     url: siteUrl,
 
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/hiphiplogo.svg`,
 
     image: `${siteUrl}/og-image.jpg`,
 
     description:
-      "HipHipVideos specializes in product and business video production, creating commercial videos, corporate films, product advertisements, SaaS videos, AI video ads, animations and brand storytelling.",
+      "AI video creation company in Hyderabad, India. Product ads, demos and explainers made on screen with AI and animation.",
+
+    sameAs: ["https://www.youtube.com/@HipHipVideosOfficial"],
 
     telephone: "+916301022795",
 
@@ -159,22 +138,16 @@ export default function RootLayout({ children }) {
     ],
 
     serviceType: [
-      "Product Video Production",
-      "Business Video Production",
-      "Commercial Video Production",
-      "Corporate Video Production",
-      "AI Video Ads",
-      "2D Animation Videos",
-      "3D Product Animation",
-      "Explainer Videos",
-      "SaaS Video Production",
-      "Pitch Video Production",
-      "Franchise Video Production",
-      "Fashion Video Production",
-      "D2C Brand Video Production",
-      "Real Estate Video Production",
-      "Electronics & Gadget Video Production",
-      "Industrial & Manufacturing Video Production",
+      "AI Video Creation",
+      "Product Ads",
+      "Product Demo Videos",
+      "App and SaaS Videos",
+      "Real Estate Videos",
+      "Franchise Videos",
+      "Pitch Videos",
+      "Business Explainer Videos",
+      "2D and 3D Animation",
+      "Motion Graphics",
     ],
   };
 

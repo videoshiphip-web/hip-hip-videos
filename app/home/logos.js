@@ -1,0 +1,32 @@
+/* Company logos on the home page.
+   To remove one, delete its line. To add one, put a PNG in public/home/logos
+   and copy a line below with its file name and size. */
+export const logos = [
+  { name: "Sobha Realty", file: "sobha-realty", width: 164, height: 55 },
+  { name: "Nakheel", file: "nakheel", width: 170, height: 30 },
+  { name: "Emaar", file: "emaar", width: 170, height: 34 },
+  { name: "Damac", file: "damac", width: 170, height: 21 },
+  { name: "Yango Drive", file: "yango-drive", width: 106, height: 64 },
+  { name: "Y-Axis", file: "y-axis", width: 170, height: 45 },
+  { name: "Klaviyo", file: "klaviyo", width: 170, height: 51 },
+  { name: "Postman", file: "postman", width: 64, height: 64 },
+  { name: "Calendly", file: "calendly", width: 170, height: 34 },
+  { name: "Darwinbox", file: "darwinbox", width: 64, height: 64 },
+  { name: "HP", file: "hp", width: 64, height: 64 },
+  { name: "Dr. Brown’s", file: "dr-browns", width: 140, height: 64 },
+  { name: "Omron", file: "omron", width: 170, height: 35 },
+  { name: "cult.fit", file: "cult-fit", width: 155, height: 58 },
+  { name: "Bosch", file: "bosch", width: 170, height: 38 },
+  { name: "Dyson", file: "dyson", width: 155, height: 58 },
+  { name: "Philips", file: "philips", width: 170, height: 32 },
+  { name: "Owlet", file: "owlet", width: 170, height: 44 },
+  { name: "Chumbak", file: "chumbak", width: 136, height: 64 },
+  { name: "BlueStone", file: "bluestone", width: 170, height: 29 },
+  { name: "The Summer House", file: "the-summer-house", width: 170, height: 10 },
+  { name: "Sleepy Owl", file: "sleepy-owl", width: 45, height: 64 },
+  { name: "The Sleep Company", file: "the-sleep-company", width: 170, height: 37 },
+  { name: "Plum", file: "plum", width: 118, height: 64 },
+  { name: "Slurrp Farm", file: "slurrp-farm", width: 85, height: 64 },
+  { name: "Yoga Bar", file: "yoga-bar", width: 88, height: 64 },
+  { name: "Aretto", file: "aretto", width: 100, height: 64 },
+];

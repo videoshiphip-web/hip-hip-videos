@@ -1,37 +1,45 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Text typed by a visitor is made safe before it goes into the email.
+const safe = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+
+const text = (value, limit = 200) =>
+  typeof value === "string" ? value.trim().slice(0, limit) : "";
+const line = (value, limit) => text(value, limit).replace(/\s+/g, " ");
+
+const isEmail = (value) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(value);
+const isPhone = (value) =>
+  /^[+\d\s().-]+$/.test(value) && value.replace(/\D/g, "").length >= 7;
+
+const problem = (message) =>
+  NextResponse.json({ success: false, message }, { status: 400 });
+
+/* Two forms use this: the short one on the home page (name, and one box for
+   phone or email) and the full one on the Quote page. */
 export async function POST(request) {
   try {
     const data = await request.json();
 
-    const {
-      firstName,
-      lastName,
-      email,
-      phone,
-      projectType,
-      industry,
-      budget,
-      message,
-    } = data;
+    const contact = line(data.contact);
+    const name =
+      line(data.name) || `${line(data.firstName)} ${line(data.lastName)}`.trim();
+    const email = line(data.email) || (isEmail(contact) ? contact : "");
+    const phone = line(data.phone) || (isPhone(contact) ? contact : "");
+    const projectType = line(data.projectType);
+    const industry = line(data.industry);
+    const budget = line(data.budget);
+    const message = text(data.message, 5000);
 
-    // Check required fields
-    if (
-      !firstName ||
-      !lastName ||
-      !email ||
-      !projectType ||
-      !industry ||
-      !message
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Please fill all required fields.",
-        },
-        { status: 400 },
-      );
+    if (!name || !projectType || !message) {
+      return problem("Please fill in all the boxes.");
+    }
+    if (email ? !isEmail(email) : !phone) {
+      return problem("Please check your phone number or email.");
     }
 
     // GoDaddy SMTP
@@ -49,19 +57,19 @@ export async function POST(request) {
     await transporter.sendMail({
       from: `"HipHipVideos Website" <${process.env.SMTP_USER}>`,
       to: process.env.CONTACT_TO,
-      replyTo: email,
+      replyTo: email || undefined,
 
-      subject: `New Video Project Enquiry - ${firstName} ${lastName}`,
+      subject: `New Video Project Enquiry - ${name}`,
 
       text: `
 NEW VIDEO PROJECT ENQUIRY
 
-Name: ${firstName} ${lastName}
-Email: ${email}
+Name: ${name}
+Email: ${email || "Not provided"}
 Phone: ${phone || "Not provided"}
 
 Project Type: ${projectType}
-Industry: ${industry}
+Industry: ${industry || "Not provided"}
 Budget: ${budget || "Not provided"}
 
 Message:
@@ -83,34 +91,34 @@ ${message}
 
             <p>
               <strong>Name:</strong><br>
-              ${firstName} ${lastName}
+              ${safe(name)}
             </p>
 
             <p>
               <strong>Email:</strong><br>
-              ${email}
+              ${safe(email || "Not provided")}
             </p>
 
             <p>
               <strong>Phone:</strong><br>
-              ${phone || "Not provided"}
+              ${safe(phone || "Not provided")}
             </p>
 
             <hr>
 
             <p>
               <strong>Project Type:</strong><br>
-              ${projectType}
+              ${safe(projectType)}
             </p>
 
             <p>
               <strong>Industry:</strong><br>
-              ${industry}
+              ${safe(industry || "Not provided")}
             </p>
 
             <p>
               <strong>Estimated Budget:</strong><br>
-              ${budget || "Not provided"}
+              ${safe(budget || "Not provided")}
             </p>
 
             <hr>
@@ -118,7 +126,7 @@ ${message}
             <h3>Project Requirements</h3>
 
             <p style="white-space:pre-line;">
-              ${message}
+              ${safe(message)}
             </p>
 
           </div>
@@ -141,7 +149,7 @@ ${message}
     return NextResponse.json(
       {
         success: false,
-        message: error?.message || "Email sending failed",
+        message: "Email sending failed",
       },
       { status: 500 },
     );

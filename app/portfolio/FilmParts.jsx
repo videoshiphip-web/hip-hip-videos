@@ -13,6 +13,15 @@ export function PlayIcon({ className = "h-5 w-5" }) {
   );
 }
 
+// Place it inside a "relative" box, in a parent with the "group" class.
+export function PlayButton() {
+  return (
+    <span className="absolute left-1/2 top-1/2 -ml-9 -mt-9 inline-flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white text-black transition-transform duration-200 motion-safe:group-hover:scale-110">
+      <PlayIcon className="h-[30px] w-[30px]" />
+    </span>
+  );
+}
+
 export function FilmPicture({ film, className = "" }) {
   const base = `https://i.ytimg.com/vi/${film.id}`;
 

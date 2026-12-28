@@ -1,0 +1,68 @@
+/* The line sweeps across the bottle, from the 3D model to the finished film. */
+.hero {
+  --end: 48%;
+}
+
+.film {
+  clip-path: inset(0 0 0 70%);
+  animation: reveal 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+.line {
+  left: 70%;
+  animation: slide 9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+@keyframes reveal {
+  0%,
+  8% {
+    clip-path: inset(0 0 0 90%);
+  }
+  78%,
+  100% {
+    clip-path: inset(0 0 0 var(--end));
+  }
+}
+
+@keyframes slide {
+  0%,
+  8% {
+    left: 90%;
+  }
+  78%,
+  100% {
+    left: var(--end);
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    --end: 6%;
+  }
+}
+
+.logos {
+  animation: logos 60s linear infinite;
+}
+
+.logoRow:hover .logos {
+  animation-play-state: paused;
+}
+
+@keyframes logos {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .line,
+  .logos {
+    animation: none;
+  }
+
+  .logoRow {
+    overflow-x: auto;
+  }
+}

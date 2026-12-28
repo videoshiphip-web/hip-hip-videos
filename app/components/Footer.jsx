@@ -1,310 +1,85 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { industryLinks as industries } from "../industries/links";
-import { serviceLinks as services } from "../services/links";
+import { industryLinks } from "../industries/links";
+import { headOffice, locationLinks } from "../locations/data";
+import { serviceLinks } from "../services/links";
 
 /* =========================================
    SOCIAL LINKS
+   Paste your Instagram page link between the quotes and it will show.
 ========================================= */
 
-const socialLinks = [
-  {
-    src: "/icon 2.svg",
-    alt: "YouTube",
-    href: "https://www.youtube.com/",
-  },
+const social = [
+  { name: "YouTube", href: "https://www.youtube.com/@HipHipVideosOfficial" },
+  { name: "Instagram", href: "" },
+].filter((item) => item.href);
 
+const groups = [
   {
-    src: "/icon 4.svg",
-    alt: "Instagram",
-    href: "https://www.instagram.com/",
+    name: "Company",
+    links: [
+      { name: "About", href: "/about" },
+      { name: "Portfolio", href: "/portfolio" },
+      { name: "Case Studies", href: "/case-studies" },
+      { name: "Our Process", href: "/process" },
+      { name: "Blog", href: "/blog" },
+      { name: "Get a Quote", href: "/quote" },
+    ],
   },
+  { name: "Services", links: serviceLinks },
+  { name: "Industries", links: industryLinks },
+  { name: "Locations", links: locationLinks },
 ];
 
-
-/* =========================================
-   FOOTER LINK STYLE
-========================================= */
-
-const footerLinkClass =
-  "text-sm text-white/50 transition-colors duration-300 hover:text-white";
-
-/* =========================================
-   FOOTER
-========================================= */
+const link = "text-neutral-400! transition-colors hover:text-white!";
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden border-t border-white/10 bg-black text-white">
-      {/* MAIN FOOTER */}
-      <div className="mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
-        {/* TOP CTA */}
-        <div className="flex flex-col gap-7 border-b border-white/10 pb-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/45">
-              HipHipVideos
-            </p>
-
-            <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">
-              Create videos that{" "}
-              <span className="text-white/50">make an impact.</span>
-            </h2>
-
-            <p className="mt-4 max-w-xl text-sm leading-7 text-white/50 sm:text-base">
-              Creative video creation for products, brands, startups and
-              businesses. We combine AI, animation, motion graphics, visual
-              effects, graphic design and storytelling to turn ideas into
-              engaging video content.
-            </p>
-          </div>
-
-          {/* CTA BUTTON */}
-          <Link
-            href="/quote"
-            aria-label="Request a video creation project quote"
-            className="inline-flex w-fit items-center justify-center rounded-xl bg-white px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:bg-white/90"
-            style={{
-              color: "#000000",
-              WebkitTextFillColor: "#000000",
-            }}
-          >
-            <span
-              style={{
-                color: "#000000",
-                WebkitTextFillColor: "#000000",
-                opacity: 1,
-                visibility: "visible",
-              }}
-            >
-              Get a Free Discovery Call
-            </span>
-          </Link>
-        </div>
-
-        {/* FOOTER GRID */}
-        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-14">
-          {/* BRAND */}
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center"
-              aria-label="HipHipVideos Home"
-            >
-              <Image
-                src="/hiphiplogo.svg"
-                alt="HipHipVideos Video Creation Company"
-                width={150}
-                height={40}
-                className="h-[40px] w-[150px] object-contain"
-              />
+    <footer className="bg-neutral-950 text-white">
+      <div className="mx-auto w-full max-w-[1360px] px-5 pb-7 pt-12 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[1.5fr_0.7fr_1.2fr_1.3fr_1fr]">
+          <div className="col-span-2 max-w-[360px] md:col-span-4 lg:col-span-1">
+            <Link href="/" aria-label="HipHipVideos home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/home/logo-white.png" alt="HipHipVideos" width={190} height={26} className="-ml-2 h-auto w-[190px]" />
             </Link>
-
-            <p className="mt-5 max-w-xs text-sm leading-7 text-white/45">
-              HipHipVideos is a video creation company in Hyderabad, India,
-              creating product-focused and business-focused videos using AI,
-              animation, motion graphics, visual effects, design, storytelling
-              and real footage when required.
+            <p className="mt-5 text-[17px] leading-[1.65] text-neutral-400">
+              AI video creation company in Hyderabad, India. Product and
+              business videos, made on screen.
             </p>
-
-            {/* CONTACT */}
-            <div className="mt-6 space-y-3">
-              <a
-                href="tel:+916301022795"
-                aria-label="Call HipHipVideos"
-                className="block text-sm text-white/50 transition-colors hover:text-white"
-                style={{
-                  color: "rgba(255,255,255,0.5)",
-                  WebkitTextFillColor: "rgba(255,255,255,0.5)",
-                }}
-              >
-                +91 63010 22795
-              </a>
-
-              <a
-                href="mailto:info@hiphipvideos.com"
-                aria-label="Email HipHipVideos"
-                className="block break-all text-sm text-white/50 transition-colors hover:text-white"
-                style={{
-                  color: "rgba(255,255,255,0.5)",
-                  WebkitTextFillColor: "rgba(255,255,255,0.5)",
-                }}
-              >
-                info@hiphipvideos.com
-              </a>
-            </div>
+            <address className="mt-4 text-base not-italic leading-[1.65] text-neutral-400">
+              {headOffice.address}
+            </address>
+            <p className="mt-4 leading-loose">
+              <a href="tel:+916301022795" className={link}>{headOffice.phone}</a>
+              <br />
+              <a href={`mailto:${headOffice.email}`} className={link}>{headOffice.email}</a>
+            </p>
           </div>
-
-          {/* COMPANY */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-white">
-              Company
-            </h3>
-
-            <nav
-              aria-label="Company navigation"
-              className="mt-5 flex flex-col gap-3"
-            >
-              <Link href="/" className={footerLinkClass}>
-                Home
-              </Link>
-
-              <Link href="/about" className={footerLinkClass}>
-                About Us
-              </Link>
-
-              <Link href="/portfolio" className={footerLinkClass}>
-                Video Portfolio
-              </Link>
-
-              <Link href="/case-studies" className={footerLinkClass}>
-                Case Studies
-              </Link>
-
-              <Link href="/process" className={footerLinkClass}>
-                Our Creative Process
-              </Link>
-
-              <Link href="/blog" className={footerLinkClass}>
-                Blog
-              </Link>
-
-              <Link href="/quote" className={footerLinkClass}>
-                Get a Quote
-              </Link>
+          {groups.map((group) => (
+            <nav key={group.name} aria-label={group.name}>
+              <h3 className="text-base font-semibold">{group.name}</h3>
+              <ul className="mt-3">
+                {group.links.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.href} className={`${link} block py-1.5 text-base leading-snug`}>
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </nav>
-          </div>
-
-          {/* SERVICES */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-white">
-              Video Creation Services
-            </h3>
-
-            <nav
-              aria-label="Video creation services navigation"
-              className="mt-5 flex flex-col gap-3"
-            >
-              {services.map((service) => (
-                <Link
-                  key={service.href}
-                  href={service.href}
-                  className={footerLinkClass}
-                >
-                  {service.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* INDUSTRIES */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-white">
-              Industries We Serve
-            </h3>
-
-            <nav
-              aria-label="Industries navigation"
-              className="mt-5 flex flex-col gap-3"
-            >
-              {industries.map((industry) => (
-                <Link
-                  key={industry.href}
-                  href={industry.href}
-                  className={footerLinkClass}
-                >
-                  {industry.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </div>
-
-        {/* SOCIAL MEDIA */}
-        {/* SOCIAL MEDIA */}
-        <div
-          className="flex flex-wrap items-center gap-6 sm:gap-8"
-          aria-label="HipHipVideos social media"
-        >
-          {socialLinks.map((icon, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -3, scale: 1.08 }}
-              transition={{ duration: 0.25 }}
-            >
-              <a
-                href={icon.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`HipHipVideos on ${icon.alt}`}
-                className="group flex items-center justify-center"
-              >
-                <Image
-                  src={icon.src}
-                  alt={icon.alt}
-                  width={32}
-                  height={32}
-                  className="h-7 w-7 object-contain transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8"
-                />
-              </a>
-            </motion.div>
           ))}
         </div>
-
-        {/* LOCATION & SEO CONTENT */}
-        <div className="mt-10 border-t border-white/10 py-8 sm:mt-12">
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* LOCAL SEO */}
-            <div>
-              <h3 className="text-sm font-semibold text-white">
-                Video Creation Company in Hyderabad
-              </h3>
-
-              <address className="mt-3 not-italic text-sm leading-7 text-white/40">
-                Sattva Magnus Commercial Building,
-                <br />
-                Shaikpet, Jubilee Hills,
-                <br />
-                Hyderabad, Telangana 500008, India
-              </address>
-            </div>
-
-            {/* SERVICES SEO */}
-            <div className="md:text-right">
-              <p className="text-sm font-semibold text-white">
-                Product & Business Video Creation
-              </p>
-
-              <p className="mt-3 max-w-md text-sm leading-7 text-white/40 md:ml-auto">
-                Product advertisements, product demo videos, business videos, AI
-                video creation, SaaS explainers, app promotional videos,
-                animated product videos, 3D product animation, motion graphics,
-                visual storytelling and creative brand campaigns.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* BOTTOM BAR */}
-        <div className="flex flex-col gap-5 border-t border-white/10 pt-7 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} HipHipVideos. All rights reserved.</p>
-
-          <div className="flex flex-wrap gap-5">
-            <Link
-              href="/privacy-policy"
-              className="transition-colors duration-300 hover:text-white"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/Terms"
-              className="transition-colors duration-300 hover:text-white"
-            >
-              Terms & Conditions
-            </Link>
+        <div className="mt-10 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-neutral-800 pt-6 text-[15px] text-neutral-400">
+          <p>© {new Date().getFullYear()} HipHipVideos</p>
+          <div className="flex flex-wrap gap-x-7 gap-y-2">
+            {social.map((item) => (
+              <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className={link}>
+                {item.name}
+              </a>
+            ))}
+            <Link href="/privacy-policy" className={link}>Privacy Policy</Link>
+            <Link href="/Terms" className={link}>Terms</Link>
           </div>
         </div>
       </div>
